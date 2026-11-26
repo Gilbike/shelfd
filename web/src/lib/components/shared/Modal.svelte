@@ -1,14 +1,17 @@
 <script lang="ts">
-	import { X } from '@lucide/svelte';
+	import { _ } from '$lib/i18n/index.svelte';
 	import { Dialog, Separator } from 'bits-ui';
 	import type { Snippet } from 'svelte';
+	import Button from './Button.svelte';
 
 	interface ModalProps {
+		open?: boolean;
 		triggerLabel: string;
 		title: Snippet;
 		description?: Snippet;
-		open?: boolean;
 		children?: Snippet;
+		closeAction?: 'cancel';
+		onconfirm?: () => void;
 	}
 
 	type Props = ModalProps & Dialog.RootProps;
@@ -19,8 +22,19 @@
 		title,
 		description,
 		children,
+		closeAction,
+		onconfirm,
 		...restProps
 	}: Props = $props();
+
+	const closeLabel = $derived.by(() => {
+		switch (closeAction) {
+			case 'cancel':
+				return _('actions.cancel');
+			default:
+				return _('actions.close');
+		}
+	});
 </script>
 
 <Dialog.Root bind:open {...restProps}>
@@ -34,21 +48,27 @@
 		>
 			<Dialog.Title class="mt-2 flex flex-row items-center justify-between text-xl font-semibold">
 				{@render title()}
-				<Dialog.Close class="cursor-pointer">
-					<X /><span class="sr-only">Close dialog</span>
-				</Dialog.Close>
 			</Dialog.Title>
 			<Separator.Root
 				orientation="horizontal"
 				decorative={false}
-				class="my-4 h-px w-full shrink-0 bg-border"
+				class="my-4 h-0 border-t border-border bg-transparent"
 			/>
 			{#if description !== undefined}
-				<Dialog.Description class="mb-4">
+				<Dialog.Description class="mb-4 text-foreground/60">
 					{@render description()}
 				</Dialog.Description>
 			{/if}
+
 			{@render children?.()}
+			<div class="mt-4 flex flex-row items-center gap-2">
+				<Dialog.Close class="interactive-secondary flex-1 cursor-pointer rounded py-1">
+					{closeLabel}
+				</Dialog.Close>
+				{#if onconfirm !== undefined}
+					<Button class="flex-1">{_('actions.create')}</Button>
+				{/if}
+			</div>
 		</Dialog.Content>
 	</Dialog.Portal>
 </Dialog.Root>

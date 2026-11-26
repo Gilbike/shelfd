@@ -19,7 +19,9 @@
 		"delete": "Delete",
 		"edit": "Edit",
 		"save": "Save",
-		"create": "Create"
+		"create": "Create",
+		"close": "Close",
+		"cancel": "Cancel"
 	},
 	"profile": {
 		"profile": "Profile",
