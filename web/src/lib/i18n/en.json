@@ -11,13 +11,15 @@
 	},
 	"pagination": { "showing": "Showing {{from}} - {{to}}" },
 	"common": {
-		"optional": "optional"
+		"optional": "optional",
+		"name": "Name"
 	},
 	"actions": {
 		"add": "Add",
 		"delete": "Delete",
 		"edit": "Edit",
-		"save": "Save"
+		"save": "Save",
+		"create": "Create"
 	},
 	"profile": {
 		"profile": "Profile",
@@ -46,7 +48,9 @@
 		}
 	},
 	"collections": {
-		"collections": "Collections"
+		"collections": "Collections",
+		"create": "Create collection",
+		"create_description": "Custom shelf to keep related books in the same place"
 	},
 	"errors": {
 		"required": "Field is required",

@@ -1,6 +1,11 @@
 <script lang="ts">
+	import { apiRoute } from '$lib/api';
 	import BookCard from '$lib/components/books/BookCard.svelte';
+	import Button from '$lib/components/shared/Button.svelte';
+	import FormInput from '$lib/components/shared/FormInput.svelte';
+	import Modal from '$lib/components/shared/Modal.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
+	import { enhance } from '$lib/enhance';
 	import { _ } from '$lib/i18n/index.svelte';
 	import {
 		BookBookmark,
@@ -10,7 +15,7 @@
 		BookOpenCheck,
 		List
 	} from '@lucide/svelte';
-	import { Tabs } from 'bits-ui';
+	import { Separator, Tabs } from 'bits-ui';
 	import type { PageProps } from './$types';
 
 	const tabs = ['want_to_read', 'currently_reading', 'completed', 'backlog'];
@@ -24,7 +29,23 @@
 
 <Title text={_('profile.library')} />
 <div class="flex h-full flex-col p-4">
-	<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
+	<div class="flex flex-row items-center justify-between">
+		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
+		<Modal triggerLabel={_('collections.create')}>
+			{#snippet title()}
+				{_('collections.create')}
+			{/snippet}
+
+			{#snippet description()}
+				{_('collections.create_description')}
+			{/snippet}
+
+			<form use:enhance={{ route: apiRoute('collections.create') }} class="flex flex-col gap-2">
+				<FormInput label={_('common.name')} name="name" />
+				<Button>{_('actions.create')}</Button>
+			</form>
+		</Modal>
+	</div>
 	<Tabs.Root value="want_to_read">
 		<Tabs.List class="relative mb-2 flex w-full max-w-full flex-row gap-2 overflow-x-auto">
 			<Tabs.Trigger
@@ -34,7 +55,7 @@
 				<List size={16} />
 				{_('collections.collections')}
 			</Tabs.Trigger>
-			<div class="my-2 self-stretch border border-border" role="separator"></div>
+			<Separator.Root orientation="vertical" decorative class="my-2 w-px self-stretch bg-border" />
 			{#each tabs as tab (tab)}
 				<Tabs.Trigger
 					value={tab}
