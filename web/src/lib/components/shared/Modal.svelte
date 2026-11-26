@@ -11,6 +11,7 @@
 		description?: Snippet;
 		children?: Snippet;
 		closeAction?: 'cancel';
+		confirmLabel?: string;
 		onconfirm?: () => void;
 	}
 
@@ -23,6 +24,7 @@
 		description,
 		children,
 		closeAction,
+		confirmLabel,
 		onconfirm,
 		...restProps
 	}: Props = $props();
@@ -65,8 +67,8 @@
 				<Dialog.Close class="interactive-secondary flex-1 cursor-pointer rounded py-1">
 					{closeLabel}
 				</Dialog.Close>
-				{#if onconfirm !== undefined}
-					<Button class="flex-1">{_('actions.create')}</Button>
+				{#if onconfirm !== undefined && confirmLabel !== undefined}
+					<Button class="flex-1">{confirmLabel}</Button>
 				{/if}
 			</div>
 		</Dialog.Content>

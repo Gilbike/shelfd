@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { apiRoute } from '$lib/api';
 	import BookCard from '$lib/components/books/BookCard.svelte';
-	import Button from '$lib/components/shared/Button.svelte';
 	import FormInput from '$lib/components/shared/FormInput.svelte';
 	import Modal from '$lib/components/shared/Modal.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
@@ -25,13 +24,19 @@
 	const tabData = $derived.by(() =>
 		Object.fromEntries(tabs.map((tab) => [tab, data.books.filter((x) => x.shelf === tab)]))
 	);
+
+	let newCollectionForm: HTMLFormElement | undefined = $state();
 </script>
 
 <Title text={_('profile.library')} />
 <div class="flex h-full flex-col p-4">
 	<div class="flex flex-row items-center justify-between">
 		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
-		<Modal triggerLabel={_('collections.create')}>
+		<Modal
+			triggerLabel={_('collections.create')}
+			onconfirm={() => newCollectionForm?.requestSubmit()}
+			confirmLabel={_('actions.create')}
+		>
 			{#snippet title()}
 				{_('collections.create')}
 			{/snippet}
@@ -40,9 +45,12 @@
 				{_('collections.create_description')}
 			{/snippet}
 
-			<form use:enhance={{ route: apiRoute('collections.create') }} class="flex flex-col gap-2">
+			<form
+				bind:this={newCollectionForm}
+				use:enhance={{ route: apiRoute('collections.create') }}
+				class="flex flex-col gap-2"
+			>
 				<FormInput label={_('common.name')} name="name" />
-				<Button>{_('actions.create')}</Button>
 			</form>
 		</Modal>
 	</div>
