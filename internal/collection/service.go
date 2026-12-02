@@ -7,6 +7,7 @@ import (
 )
 
 type repository interface {
+	FetchForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Create(ctx context.Context, collection *Collection) error
 }
 
@@ -43,4 +44,13 @@ func (s *Service) Create(ctx context.Context, name string, userId int64) (*Colle
 	}
 
 	return collection, nil
+}
+
+func (s *Service) ListForUser(ctx context.Context, userId int64) ([]Collection, error) {
+	collections, err := s.repository.FetchForUser(ctx, userId)
+	if err != nil {
+		return nil, err
+	}
+
+	return collections, nil
 }
