@@ -4,6 +4,7 @@ import (
 	"github.com/Gilbike/shelfd/internal/asset"
 	"github.com/Gilbike/shelfd/internal/auth"
 	"github.com/Gilbike/shelfd/internal/book"
+	"github.com/Gilbike/shelfd/internal/collection"
 	"github.com/Gilbike/shelfd/internal/core/hash"
 	"github.com/Gilbike/shelfd/internal/middleware"
 	"github.com/Gilbike/shelfd/internal/shelf"
@@ -17,12 +18,14 @@ func (app *App) wire() (RouteMap, *middleware.Manager) {
 	authRepo := auth.NewRepository(app.db)
 	bookRepo := book.NewRepository(app.db)
 	shelfRepo := shelf.NewRepository(app.db)
+	collectionRepo := collection.NewRepository(app.db)
 
 	userService := user.NewService(userRepo, argon2hasher)
 	authService := auth.NewService(authRepo, userRepo, argon2hasher, app.config.SessionLength)
 
 	shelfService := shelf.NewService(shelfRepo)
 	bookService := book.NewService(bookRepo, shelfService)
+	collectionService := collection.NewService(collectionRepo)
 
 	middlewares := middleware.New(authService, app.config.SessionSecure)
 
@@ -30,6 +33,7 @@ func (app *App) wire() (RouteMap, *middleware.Manager) {
 	authHandler := auth.NewHandler(authService, app.config.SessionSecure)
 	bookHandler := book.NewHandler(bookService)
 	shelfHandler := shelf.NewHandler(shelfService)
+	collectionHandler := collection.NewHandler(collectionService)
 
 	assetHandler := asset.NewHandler()
 
@@ -38,6 +42,7 @@ func (app *App) wire() (RouteMap, *middleware.Manager) {
 		"auth":             authHandler,
 		"books":            bookHandler,
 		"books/{id}/shelf": shelfHandler,
+		"collections":      collectionHandler,
 		"assets":           assetHandler,
 	}, middlewares
 }
