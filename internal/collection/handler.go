@@ -43,6 +43,7 @@ func (h *Handler) HandleCollectionCreate(w http.ResponseWriter, r *http.Request)
 	collection, err := h.service.Create(r.Context(), body.Name, userId)
 	if err != nil {
 		api.Error(w, api.NewApiError(err))
+		return
 	}
 
 	api.JSON(w, http.StatusCreated, collection)
