@@ -68,7 +68,7 @@
 					{closeLabel}
 				</Dialog.Close>
 				{#if onconfirm !== undefined && confirmLabel !== undefined}
-					<Button class="flex-1">{confirmLabel}</Button>
+					<Button class="flex-1" onclick={onconfirm}>{confirmLabel}</Button>
 				{/if}
 			</div>
 		</Dialog.Content>
