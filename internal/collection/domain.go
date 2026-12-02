@@ -23,11 +23,11 @@ func (c *Collection) Validate() error {
 
 	// TODO: test out limits to see if its enought
 	if len(name) < 5 {
-		errors.AddWithParams("name", errs.CodeMinLen, map[string]any{"min": 1})
+		errors.AddWithParams("name", errs.CodeMinLen, map[string]any{"min": 5})
 	}
 
 	if len(name) > 20 {
-		errors.AddWithParams("name", errs.CodeMaxLen, map[string]any{"max": 1})
+		errors.AddWithParams("name", errs.CodeMaxLen, map[string]any{"max": 20})
 	}
 
 	return errors.ToError()
