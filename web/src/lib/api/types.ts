@@ -34,6 +34,13 @@ export type Book = {
 	updated_at: string;
 };
 
+export type Collection = {
+	id: string;
+	name: string;
+	created_at: string;
+	updated_at: string;
+};
+
 export type AuthResponse = {
 	user: User;
 };
@@ -51,4 +58,9 @@ export type BookListResponse = {
 export type BookListForUserResponse = {
 	total_books: number;
 	data: Book[];
+};
+
+export type CollectionListForUserResponse = {
+	total_count: number;
+	data: Collection[];
 };

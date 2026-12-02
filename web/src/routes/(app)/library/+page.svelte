@@ -1,5 +1,8 @@
 <script lang="ts">
+	import { invalidate } from '$app/navigation';
 	import { apiRoute } from '$lib/api';
+	import { ERROR_CODES } from '$lib/api/error';
+	import type { ApiError, ApiValidationError } from '$lib/api/types';
 	import BookCard from '$lib/components/books/BookCard.svelte';
 	import FormInput from '$lib/components/shared/FormInput.svelte';
 	import Modal from '$lib/components/shared/Modal.svelte';
@@ -25,7 +28,17 @@
 		Object.fromEntries(tabs.map((tab) => [tab, data.books.filter((x) => x.shelf === tab)]))
 	);
 
+	let open = $state(false);
 	let newCollectionForm: HTMLFormElement | undefined = $state();
+	let errors: Record<string, ApiValidationError[]> = $state({});
+
+	function handleError(error: ApiError) {
+		if (error.code === ERROR_CODES.INVALID_INPUT) {
+			errors = Object.fromEntries(
+				Object.entries(error.details!).map((err) => [err[0], err[1] as ApiValidationError[]])
+			);
+		}
+	}
 </script>
 
 <Title text={_('profile.library')} />
@@ -33,6 +46,7 @@
 	<div class="flex flex-row items-center justify-between">
 		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
 		<Modal
+			bind:open
 			triggerLabel={_('collections.create')}
 			onconfirm={() => newCollectionForm?.requestSubmit()}
 			confirmLabel={_('actions.create')}
@@ -47,10 +61,17 @@
 
 			<form
 				bind:this={newCollectionForm}
-				use:enhance={{ route: apiRoute('collections.create') }}
+				use:enhance={{
+					route: apiRoute('collections.create'),
+					onError: handleError,
+					onSuccess: async () => {
+						open = false;
+						await invalidate('data:collections');
+					}
+				}}
 				class="flex flex-col gap-2"
 			>
-				<FormInput label={_('common.name')} name="name" />
+				<FormInput label={_('common.name')} name="name" errors={errors['name']} />
 			</form>
 		</Modal>
 	</div>
@@ -84,6 +105,13 @@
 				</div>
 			</Tabs.Content>
 		{/each}
+		<Tabs.Content value="collections">
+			<div class="flex flex-row flex-wrap gap-2">
+				{#each data.collections as collection (collection.id)}
+					<a href="" class="rounded border border-border bg-surface">{collection.name}</a>
+				{/each}
+			</div>
+		</Tabs.Content>
 	</Tabs.Root>
 </div>
 
