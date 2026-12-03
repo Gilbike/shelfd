@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { invalidate } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { apiRoute } from '$lib/api';
 	import { ERROR_CODES } from '$lib/api/error';
 	import type { ApiError, ApiValidationError } from '$lib/api/types';
@@ -108,7 +109,10 @@
 		<Tabs.Content value="collections">
 			<div class="flex flex-row flex-wrap gap-2">
 				{#each data.collections as collection (collection.id)}
-					<a href="" class="rounded border border-border bg-surface">{collection.name}</a>
+					<a
+						href={resolve('/(app)/collections/[cid]', { cid: collection.id })}
+						class="rounded border border-border bg-surface">{collection.name}</a
+					>
 				{/each}
 			</div>
 		</Tabs.Content>

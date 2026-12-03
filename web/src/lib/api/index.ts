@@ -19,7 +19,8 @@ const apiRoutes = {
 	'books.update': { path: '/v1/books/{id}', method: 'PATCH' },
 	'books.cover.update': { path: '/v1/books/{id}/cover', method: 'PUT' },
 	'books.shelf.set': { path: '/v1/books/{id}/shelf', method: 'PUT' },
-	'collections.create': { path: '/v1/collections', method: 'POST' }
+	'collections.create': { path: '/v1/collections', method: 'POST' },
+	'collections.get': { path: '/v1/collections/{id}', method: 'GET' }
 } as const satisfies Record<string, RouteData>;
 
 export type Route = keyof typeof apiRoutes;
