@@ -4,9 +4,12 @@ import (
 	"context"
 	"time"
 	"uuid"
+
+	"github.com/Gilbike/shelfd/internal/core/errs"
 )
 
 type repository interface {
+	FindById(ctx context.Context, collectionId string) (*Collection, error)
 	FetchForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Create(ctx context.Context, collection *Collection) error
 }
@@ -53,4 +56,17 @@ func (s *Service) ListForUser(ctx context.Context, userId int64) ([]Collection, 
 	}
 
 	return collections, nil
+}
+
+func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*Collection, error) {
+	collection, err := s.repository.FindById(ctx, collectionId)
+	if err != nil {
+		return nil, err
+	}
+
+	if collection.UserId != userId {
+		return nil, errs.ErrForbidden
+	}
+
+	return collection, nil
 }

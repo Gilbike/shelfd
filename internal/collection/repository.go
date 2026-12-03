@@ -3,7 +3,10 @@ package collection
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
+
+	"github.com/Gilbike/shelfd/internal/core/errs"
 )
 
 type Repository struct {
@@ -51,6 +54,27 @@ func (r *Repository) FetchForUser(ctx context.Context, userId int64) ([]Collecti
 	}
 
 	return collections, nil
+}
+
+func (r *Repository) FindById(ctx context.Context, collectionId string) (*Collection, error) {
+	const query = `
+		SELECT id, name, user_id, created_at, updated_at
+		FROM collections
+		WHERE id = ?;
+	`
+
+	var collection Collection
+
+	row := r.db.QueryRowContext(ctx, query, collectionId)
+	err := row.Scan(&collection.ID, &collection.Name, &collection.UserId, &collection.CreatedAt, &collection.UpdatedAt)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, errs.ErrNotFound
+		}
+		return nil, fmt.Errorf("failed to read collection from database: %w", err)
+	}
+
+	return &collection, nil
 }
 
 func (r *Repository) Create(ctx context.Context, collection *Collection) error {

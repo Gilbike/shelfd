@@ -10,8 +10,9 @@ import (
 )
 
 type service interface {
-	Create(ctx context.Context, name string, userId int64) (*Collection, error)
 	ListForUser(ctx context.Context, userId int64) ([]Collection, error)
+	Get(ctx context.Context, collectionId string, userId int64) (*Collection, error)
+	Create(ctx context.Context, name string, userId int64) (*Collection, error)
 }
 
 type Handler struct {
@@ -27,6 +28,7 @@ func NewHandler(service service) *Handler {
 func (h *Handler) RegisterRoutes(mux *http.ServeMux, pattern string, middlewares *middleware.Manager) {
 	mux.Handle("POST "+pattern, middlewares.HelperSecure(h.HandleCollectionCreate))
 	mux.Handle("GET "+pattern+"/me", middlewares.HelperSecure(h.HandleCollectionListForUser))
+	mux.Handle("GET "+pattern+"/{id}", middlewares.HelperSecure(h.HandleCollectionGet))
 }
 
 func (h *Handler) HandleCollectionCreate(w http.ResponseWriter, r *http.Request) {
@@ -49,6 +51,28 @@ func (h *Handler) HandleCollectionCreate(w http.ResponseWriter, r *http.Request)
 	}
 
 	api.JSON(w, http.StatusCreated, collection)
+}
+
+func (h *Handler) HandleCollectionGet(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	if idStr == "" {
+		api.Error(w, api.NewApiError(errs.ErrNotFound))
+		return
+	}
+
+	userId, ok := middleware.UserIDFromContext(r.Context())
+	if !ok {
+		api.Error(w, api.NewApiError(errs.ErrUnauthenticated))
+		return
+	}
+
+	collection, err := h.service.Get(r.Context(), idStr, userId)
+	if err != nil {
+		api.Error(w, api.NewApiError(err))
+		return
+	}
+
+	api.JSON(w, http.StatusOK, collection)
 }
 
 func (h *Handler) HandleCollectionListForUser(w http.ResponseWriter, r *http.Request) {
