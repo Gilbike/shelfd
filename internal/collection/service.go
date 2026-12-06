@@ -12,6 +12,7 @@ type repository interface {
 	FindById(ctx context.Context, collectionId string) (*Collection, error)
 	FetchForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Create(ctx context.Context, collection *Collection) error
+	InsertBook(ctx context.Context, collectionId string, bookId int64) error
 }
 
 type Service struct {
@@ -69,4 +70,22 @@ func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*
 	}
 
 	return collection, nil
+}
+
+func (s *Service) InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error {
+	collection, err := s.Get(ctx, collectionId, userId)
+	if err != nil {
+		return err
+	}
+
+	if collection.UserId != userId {
+		return errs.ErrForbidden
+	}
+
+	err = s.repository.InsertBook(ctx, collectionId, bookId)
+	if err != nil {
+		return err
+	}
+
+	return nil
 }

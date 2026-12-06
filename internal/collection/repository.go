@@ -7,6 +7,8 @@ import (
 	"fmt"
 
 	"github.com/Gilbike/shelfd/internal/core/errs"
+	"modernc.org/sqlite"
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 type Repository struct {
@@ -86,6 +88,26 @@ func (r *Repository) Create(ctx context.Context, collection *Collection) error {
 	_, err := r.db.ExecContext(ctx, query, collection.ID, collection.Name, collection.UserId, collection.CreatedAt, collection.UpdatedAt)
 	if err != nil {
 		return fmt.Errorf("failed to insert collection: %w", err)
+	}
+
+	return nil
+}
+
+func (r *Repository) InsertBook(ctx context.Context, collectionId string, bookId int64) error {
+	const query = `
+		INSERT INTO collection_books (collection_id, book_id)
+		VALUES (?, ?);
+	`
+
+	_, err := r.db.ExecContext(ctx, query, collectionId, bookId)
+	if err != nil {
+		var sqliteError *sqlite.Error
+		if errors.As(err, &sqliteError) {
+			if sqliteError.Code() == sqlite3.SQLITE_CONSTRAINT_FOREIGNKEY {
+				return errs.ErrNotFound
+			}
+		}
+		return fmt.Errorf("failed to insert book: %v", err)
 	}
 
 	return nil
