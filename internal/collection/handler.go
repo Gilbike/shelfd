@@ -11,7 +11,7 @@ import (
 
 type service interface {
 	ListForUser(ctx context.Context, userId int64) ([]Collection, error)
-	Get(ctx context.Context, collectionId string, userId int64) (*Collection, error)
+	Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error)
 	Create(ctx context.Context, name string, userId int64) (*Collection, error)
 	InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error
 }

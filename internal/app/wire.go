@@ -25,7 +25,7 @@ func (app *App) wire() (RouteMap, *middleware.Manager) {
 
 	shelfService := shelf.NewService(shelfRepo)
 	bookService := book.NewService(bookRepo, shelfService)
-	collectionService := collection.NewService(collectionRepo)
+	collectionService := collection.NewService(collectionRepo, bookRepo)
 
 	middlewares := middleware.New(authService, app.config.SessionSecure)
 

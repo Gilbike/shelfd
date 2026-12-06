@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"uuid"
 
 	"github.com/Gilbike/shelfd/internal/core/errs"
 	"modernc.org/sqlite"
@@ -149,6 +150,52 @@ func (r *Repository) FetchForUser(ctx context.Context, userId int64) ([]Book, er
 			&book.PublishedYear,
 			&book.Description,
 			&book.Shelf,
+			&book.CreatedAt,
+			&book.UpdatedAt,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan row to book: %w", err)
+		}
+		book.Authors = strings.Split(authorsRaw, authorsSeparator)
+		books = append(books, book)
+	}
+
+	err = rows.Err()
+	if err != nil {
+		return nil, err
+	}
+
+	return books, nil
+}
+
+func (r *Repository) FetchForCollection(ctx context.Context, collectionId uuid.UUID) ([]Book, error) {
+	const query = `
+		SELECT id, title, authors, pages, isbn, cover_url, published_year, description, books.created_at, books.updated_at
+		FROM books
+		INNER JOIN collection_books ON books.id = collection_books.book_id
+		WHERE collection_books.collection_id = ?;
+	`
+
+	rows, err := r.db.QueryContext(ctx, query, collectionId)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get books: %w", err)
+	}
+	defer rows.Close()
+
+	books := []Book{}
+
+	for rows.Next() {
+		var authorsRaw string
+		var book Book
+		err := rows.Scan(
+			&book.ID,
+			&book.Title,
+			&authorsRaw,
+			&book.Pages,
+			&book.ISBN,
+			&book.CoverUrl,
+			&book.PublishedYear,
+			&book.Description,
 			&book.CreatedAt,
 			&book.UpdatedAt,
 		)

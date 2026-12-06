@@ -5,6 +5,7 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/Gilbike/shelfd/internal/book"
 	"github.com/Gilbike/shelfd/internal/core/errs"
 )
 
@@ -15,13 +16,19 @@ type repository interface {
 	InsertBook(ctx context.Context, collectionId string, bookId int64) error
 }
 
-type Service struct {
-	repository repository
+type bookRepository interface {
+	FetchForCollection(ctx context.Context, collectionId uuid.UUID) ([]book.Book, error)
 }
 
-func NewService(repository repository) *Service {
+type Service struct {
+	repository     repository
+	bookRepository bookRepository
+}
+
+func NewService(repository repository, bookRepository bookRepository) *Service {
 	return &Service{
-		repository: repository,
+		repository:     repository,
+		bookRepository: bookRepository,
 	}
 }
 
@@ -59,7 +66,7 @@ func (s *Service) ListForUser(ctx context.Context, userId int64) ([]Collection, 
 	return collections, nil
 }
 
-func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*Collection, error) {
+func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error) {
 	collection, err := s.repository.FindById(ctx, collectionId)
 	if err != nil {
 		return nil, err
@@ -69,7 +76,15 @@ func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*
 		return nil, errs.ErrForbidden
 	}
 
-	return collection, nil
+	books, err := s.bookRepository.FetchForCollection(ctx, collection.ID)
+	if err != nil {
+		return nil, err
+	}
+
+	return &collectionDetailedResponse{
+		Collection: *collection,
+		Books:      books,
+	}, nil
 }
 
 func (s *Service) InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error {
