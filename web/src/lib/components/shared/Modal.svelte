@@ -4,9 +4,17 @@
 	import type { Snippet } from 'svelte';
 	import Button from './Button.svelte';
 
+	type SnippetWithProps = Snippet<
+		[
+			{
+				props: Record<string, unknown>;
+			}
+		]
+	>;
+
 	interface ModalProps {
 		open?: boolean;
-		triggerLabel: string;
+		trigger: SnippetWithProps;
 		title: Snippet;
 		description?: Snippet;
 		children?: Snippet;
@@ -19,7 +27,7 @@
 
 	let {
 		open = $bindable(false),
-		triggerLabel,
+		trigger,
 		title,
 		description,
 		children,
@@ -41,7 +49,9 @@
 
 <Dialog.Root bind:open {...restProps}>
 	<Dialog.Trigger class="interactive-primary cursor-pointer rounded px-2 py-1">
-		{triggerLabel}
+		{#snippet child({ props })}
+			{@render trigger({ props })}
+		{/snippet}
 	</Dialog.Trigger>
 	<Dialog.Portal>
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-black/75" />

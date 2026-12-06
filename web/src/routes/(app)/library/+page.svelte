@@ -5,6 +5,7 @@
 	import type { ApiError, ApiValidationError } from '$lib/api/types';
 	import BookCard from '$lib/components/books/BookCard.svelte';
 	import CollectionCard from '$lib/components/collections/CollectionCard.svelte';
+	import Button from '$lib/components/shared/Button.svelte';
 	import FormInput from '$lib/components/shared/FormInput.svelte';
 	import Modal from '$lib/components/shared/Modal.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
@@ -48,10 +49,13 @@
 		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
 		<Modal
 			bind:open
-			triggerLabel={_('collections.create')}
 			onconfirm={() => newCollectionForm?.requestSubmit()}
 			confirmLabel={_('actions.create')}
 		>
+			{#snippet trigger({ props })}
+				<Button {...props} class="w-fit! px-2 py-1">{_('collections.create')}</Button>
+			{/snippet}
+
 			{#snippet title()}
 				{_('collections.create')}
 			{/snippet}
