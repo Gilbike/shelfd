@@ -41,6 +41,10 @@ export type Collection = {
 	updated_at: string;
 };
 
+export type CollectionDetailed = Collection & {
+	books: Book[];
+};
+
 export type AuthResponse = {
 	user: User;
 };

@@ -52,7 +52,8 @@
 	"collections": {
 		"collections": "Collections",
 		"create": "Create collection",
-		"create_description": "Custom shelf to keep related books in the same place"
+		"create_description": "Custom shelf to keep related books in the same place",
+		"add_to": "Add to collection"
 	},
 	"errors": {
 		"required": "Field is required",

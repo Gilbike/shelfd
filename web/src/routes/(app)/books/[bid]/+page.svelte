@@ -15,6 +15,7 @@
 		ChevronDown,
 		EllipsisVertical,
 		Pencil,
+		Plus,
 		Trash
 	} from '@lucide/svelte';
 	import { DropdownMenu } from 'bits-ui';
@@ -85,6 +86,14 @@
 								>
 									<DropdownMenu.Item>
 										{#snippet child({ props })}
+											<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
+												<Plus size={16} />
+												{_('collections.add_to')}
+											</Button>
+										{/snippet}
+									</DropdownMenu.Item>
+									<DropdownMenu.Item>
+										{#snippet child({ props })}
 											<a
 												{...props}
 												href={resolve('/(app)/books/[bid]/edit', { bid: id.toString() })}
@@ -110,9 +119,7 @@
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		</div>
-		<div
-			class="items-centerrounded mt-2 flex w-fit flex-row overflow-hidden rounded border border-border"
-		>
+		<div class="mt-2 flex w-fit flex-row overflow-hidden rounded border border-border">
 			<p class="flex flex-row items-center gap-2 border-r border-r-border px-2 py-2">
 				{@render collectionBadge(collectionName)}
 			</p>
@@ -161,6 +168,7 @@
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		</div>
+
 		{#if description}
 			<p class="my-4 text-justify">{description}</p>
 		{/if}
