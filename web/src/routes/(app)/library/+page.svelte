@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { invalidate } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { apiRoute } from '$lib/api';
 	import { ERROR_CODES } from '$lib/api/error';
 	import type { ApiError, ApiValidationError } from '$lib/api/types';
 	import BookCard from '$lib/components/books/BookCard.svelte';
+	import CollectionCard from '$lib/components/collections/CollectionCard.svelte';
 	import FormInput from '$lib/components/shared/FormInput.svelte';
 	import Modal from '$lib/components/shared/Modal.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
@@ -109,10 +109,7 @@
 		<Tabs.Content value="collections">
 			<div class="flex flex-row flex-wrap gap-2">
 				{#each data.collections as collection (collection.id)}
-					<a
-						href={resolve('/(app)/collections/[cid]', { cid: collection.id })}
-						class="rounded border border-border bg-surface">{collection.name}</a
-					>
+					<CollectionCard {...collection} />
 				{/each}
 			</div>
 		</Tabs.Content>
