@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Check, ChevronDown, ChevronUp } from '@lucide/svelte';
-	import { Select } from 'bits-ui';
+	import { Select, type SelectSingleRootProps, type WithoutChildren } from 'bits-ui';
+	import clsx from 'clsx';
 
 	type Item = { label: string; value: string; disabled: boolean };
 
@@ -9,14 +10,20 @@
 		placeholder?: string;
 	}
 
-	const { items, placeholder }: SelectProps = $props();
+	type Props = Omit<WithoutChildren<SelectSingleRootProps>, 'type'> & SelectProps;
+
+	let { value = $bindable(), items, placeholder, ...rest }: Props = $props();
+
+	const triggerStyles = $derived(
+		clsx(
+			'flex flex-row items-center justify-between rounded border border-border bg-secondary/60 px-2 py-1 select-none data-placeholder:text-foreground/60',
+			rest.class
+		)
+	);
 </script>
 
-<Select.Root type="single" {items} allowDeselect={true}>
-	<Select.Trigger
-		class="flex flex-row items-center justify-between rounded border border-border bg-secondary/60 px-2 py-1 select-none data-placeholder:text-foreground/60"
-		aria-label={placeholder}
-	>
+<Select.Root bind:value={value as never} type="single" {items} {...rest}>
+	<Select.Trigger class={triggerStyles} aria-label={placeholder}>
 		<Select.Value {placeholder} />
 		<ChevronDown size={16} />
 	</Select.Trigger>

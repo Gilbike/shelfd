@@ -1,0 +1,78 @@
+<script lang="ts">
+	import { api, apiRoute } from '$lib/api';
+	import { handleApiError, isApiError } from '$lib/api/error';
+	import type { CollectionListForUserResponse } from '$lib/api/types';
+	import { _ } from '$lib/i18n/index.svelte';
+	import { Plus } from '@lucide/svelte';
+	import Button from '../shared/Button.svelte';
+	import Modal from '../shared/Modal.svelte';
+	import Select from '../shared/Select.svelte';
+
+	interface CollectionBookAddDialogProps {
+		bookId: number;
+	}
+
+	const { bookId }: CollectionBookAddDialogProps = $props();
+
+	let userCollections: { label: string; value: string; disabled: boolean }[] = $state([]);
+	let selectedCollection = $state('');
+	let open = $state(false);
+
+	async function fetchCollections() {
+		const collections = await api<CollectionListForUserResponse>(apiRoute('user.collections'));
+		if (isApiError(collections)) {
+			return;
+		}
+
+		userCollections = collections.data.map((x) => ({
+			label: x.name,
+			value: x.id,
+			disabled: false
+		}));
+	}
+
+	async function submitAdd() {
+		if (selectedCollection === '') {
+			// TODO: add feedback
+			return;
+		}
+		const response = await api(apiRoute('collections.books.add', { id: selectedCollection }), {
+			body: JSON.stringify({ book_id: bookId })
+		});
+
+		if (isApiError(response)) {
+			handleApiError(response);
+			return;
+		}
+
+		open = false;
+		// TODO: add toast/any feedback
+	}
+</script>
+
+<Modal
+	bind:open
+	confirmLabel={_('actions.add')}
+	onconfirm={() => submitAdd()}
+	onOpenChange={(isOpen) => {
+		if (isOpen) fetchCollections();
+	}}
+>
+	{#snippet trigger({ props })}
+		<Button {...props} secondary class="flex flex-row items-center gap-2">
+			<Plus size={16} />
+			{_('collections.add_to')}
+		</Button>
+	{/snippet}
+
+	{#snippet title()}
+		{_('collections.add_to')}
+	{/snippet}
+
+	<Select
+		bind:value={selectedCollection}
+		placeholder={_('collections.select_placeholder')}
+		items={userCollections}
+		class="w-full"
+	/>
+</Modal>

@@ -45,7 +45,7 @@
 		@apply flex w-full flex-row;
 	}
 
-	body > div {
+	body > div:first-child {
 		@apply h-full;
 	}
 }

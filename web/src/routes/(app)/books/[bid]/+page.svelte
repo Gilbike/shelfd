@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
+	import CollectionBookAddDialog from '$lib/components/collections/CollectionBookAddDialog.svelte';
 	import Button from '$lib/components/shared/Button.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { _ } from '$lib/i18n/index.svelte';
@@ -15,7 +16,6 @@
 		ChevronDown,
 		EllipsisVertical,
 		Pencil,
-		Plus,
 		Trash
 	} from '@lucide/svelte';
 	import { DropdownMenu } from 'bits-ui';
@@ -85,11 +85,8 @@
 									transition:fly={{ duration: 160, opacity: 0, x: 20 }}
 								>
 									<DropdownMenu.Item>
-										{#snippet child({ props })}
-											<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
-												<Plus size={16} />
-												{_('collections.add_to')}
-											</Button>
+										{#snippet child()}
+											<CollectionBookAddDialog bookId={id} />
 										{/snippet}
 									</DropdownMenu.Item>
 									<DropdownMenu.Item>
