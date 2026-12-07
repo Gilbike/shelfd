@@ -173,7 +173,8 @@ func (r *Repository) FetchForCollection(ctx context.Context, collectionId uuid.U
 		SELECT id, title, authors, pages, isbn, cover_url, published_year, description, books.created_at, books.updated_at
 		FROM books
 		INNER JOIN collection_books ON books.id = collection_books.book_id
-		WHERE collection_books.collection_id = ?;
+		WHERE collection_books.collection_id = ?
+		ORDER BY collection_books.created_at DESC;
 	`
 
 	rows, err := r.db.QueryContext(ctx, query, collectionId)
