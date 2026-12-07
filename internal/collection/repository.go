@@ -105,6 +105,8 @@ func (r *Repository) InsertBook(ctx context.Context, collectionId string, bookId
 		if errors.As(err, &sqliteError) {
 			if sqliteError.Code() == sqlite3.SQLITE_CONSTRAINT_FOREIGNKEY {
 				return errs.ErrNotFound
+			} else if sqliteError.Code() == sqlite3.SQLITE_CONSTRAINT_UNIQUE || sqliteError.Code() == sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY {
+				return errs.ErrAlreadyExists
 			}
 		}
 		return fmt.Errorf("failed to insert book: %v", err)

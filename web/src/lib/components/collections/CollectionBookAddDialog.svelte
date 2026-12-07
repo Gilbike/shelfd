@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { api, apiRoute } from '$lib/api';
-	import { handleApiError, isApiError } from '$lib/api/error';
+	import { ERROR_CODES, handleApiError, isApiError } from '$lib/api/error';
 	import type { CollectionListForUserResponse } from '$lib/api/types';
 	import { _ } from '$lib/i18n/index.svelte';
 	import { Plus } from '@lucide/svelte';
@@ -41,6 +41,11 @@
 		});
 
 		if (isApiError(response)) {
+			if (response.code === ERROR_CODES.ALREADY_EXISTS) {
+				open = false;
+				// TODO: already added, it can be silent, but should notify with a toast
+				return;
+			}
 			handleApiError(response);
 			return;
 		}
