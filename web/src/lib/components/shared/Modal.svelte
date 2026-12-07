@@ -56,7 +56,7 @@
 	<Dialog.Portal>
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-black/75" />
 		<Dialog.Content
-			class="fixed top-[50%] left-[50%] z-50 h-fit min-w-1/4 translate-[-50%] rounded bg-background px-4 py-2 not-md:min-w-11/12"
+			class="fixed top-[50%] left-[50%] z-50 h-fit min-w-11/12 translate-[-50%] rounded bg-background px-4 py-2 md:min-w-1/2 lg:min-w-1/4"
 		>
 			<Dialog.Title class="mt-2 flex flex-row items-center justify-between text-xl font-semibold">
 				{@render title()}
