@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"uuid"
 
 	"github.com/Gilbike/shelfd/internal/core/errs"
 	"modernc.org/sqlite"
@@ -110,6 +111,26 @@ func (r *Repository) InsertBook(ctx context.Context, collectionId string, bookId
 			}
 		}
 		return fmt.Errorf("failed to insert book: %v", err)
+	}
+
+	return nil
+}
+
+func (r *Repository) Delete(ctx context.Context, collectionId uuid.UUID) error {
+	const query = `DELETE FROM collections WHERE id = ?;`
+
+	result, err := r.db.ExecContext(ctx, query, collectionId)
+	if err != nil {
+		return fmt.Errorf("failed to delete collection: %w", err)
+	}
+
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return fmt.Errorf("failed to delete collection: %w", err)
+	}
+
+	if affected == 0 {
+		return errs.ErrNotFound
 	}
 
 	return nil
