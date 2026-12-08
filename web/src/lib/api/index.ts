@@ -11,13 +11,20 @@ const apiRoutes = {
 	'user.current': { path: '/v1/users/me', method: 'GET' },
 	'user.logout': { path: '/v1/auth/logout', method: 'POST' },
 	'user.books': { path: '/v1/books/me', method: 'GET' },
+	'user.collections': { path: '/v1/collections/me', method: 'GET' },
 	'books.list': { path: '/v1/books', method: 'GET' },
 	'books.create': { path: '/v1/books', method: 'POST' },
 	'books.get': { path: '/v1/books/{id}', method: 'GET' },
 	'books.delete': { path: '/v1/books/{id}', method: 'DELETE' },
 	'books.update': { path: '/v1/books/{id}', method: 'PATCH' },
 	'books.cover.update': { path: '/v1/books/{id}/cover', method: 'PUT' },
-	'books.shelf.set': { path: '/v1/books/{id}/shelf', method: 'PUT' }
+	'books.shelf.set': { path: '/v1/books/{id}/shelf', method: 'PUT' },
+	'collections.create': { path: '/v1/collections', method: 'POST' },
+	'collections.get': { path: '/v1/collections/{id}', method: 'GET' },
+	'collections.update': { path: '/v1/collections/{id}', method: 'PATCH' },
+	'collections.books.add': { path: '/v1/collections/{id}/books', method: 'POST' },
+	'collections.books.delete': { path: '/v1/collections/{id}/books/{bid}', method: 'DELETE' },
+	'collections.delete': { path: '/v1/collections/{id}', method: 'DELETE' }
 } as const satisfies Record<string, RouteData>;
 
 export type Route = keyof typeof apiRoutes;

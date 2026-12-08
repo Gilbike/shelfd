@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
+	import CollectionBookAddDialog from '$lib/components/collections/CollectionBookAddDialog.svelte';
 	import Button from '$lib/components/shared/Button.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { _ } from '$lib/i18n/index.svelte';
@@ -84,6 +85,11 @@
 									transition:fly={{ duration: 160, opacity: 0, x: 20 }}
 								>
 									<DropdownMenu.Item>
+										{#snippet child()}
+											<CollectionBookAddDialog bookId={id} />
+										{/snippet}
+									</DropdownMenu.Item>
+									<DropdownMenu.Item>
 										{#snippet child({ props })}
 											<a
 												{...props}
@@ -110,9 +116,7 @@
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		</div>
-		<div
-			class="items-centerrounded mt-2 flex w-fit flex-row overflow-hidden rounded border border-border"
-		>
+		<div class="mt-2 flex w-fit flex-row overflow-hidden rounded border border-border">
 			<p class="flex flex-row items-center gap-2 border-r border-r-border px-2 py-2">
 				{@render collectionBadge(collectionName)}
 			</p>
@@ -161,6 +165,7 @@
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		</div>
+
 		{#if description}
 			<p class="my-4 text-justify">{description}</p>
 		{/if}

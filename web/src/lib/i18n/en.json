@@ -11,13 +11,19 @@
 	},
 	"pagination": { "showing": "Showing {{from}} - {{to}}" },
 	"common": {
-		"optional": "optional"
+		"optional": "optional",
+		"name": "Name"
 	},
 	"actions": {
 		"add": "Add",
 		"delete": "Delete",
 		"edit": "Edit",
-		"save": "Save"
+		"save": "Save",
+		"create": "Create",
+		"close": "Close",
+		"cancel": "Cancel",
+		"remove": "Remove",
+		"rename": "Rename"
 	},
 	"profile": {
 		"profile": "Profile",
@@ -44,6 +50,14 @@
 			"backlog": "Backlogged",
 			"completed": "Completed"
 		}
+	},
+	"collections": {
+		"collections": "Collections",
+		"create": "Create collection",
+		"create_description": "Custom shelf to keep related books in the same place",
+		"add_to": "Add to collection",
+		"select_placeholder": "Select a collection",
+		"rename": "Rename collection"
 	},
 	"errors": {
 		"required": "Field is required",
