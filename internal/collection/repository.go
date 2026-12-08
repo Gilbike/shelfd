@@ -142,7 +142,7 @@ func (r *Repository) InsertBook(ctx context.Context, collectionId string, bookId
 				return errs.ErrAlreadyExists
 			}
 		}
-		return fmt.Errorf("failed to insert book: %v", err)
+		return fmt.Errorf("failed to insert book: %w", err)
 	}
 
 	return nil
