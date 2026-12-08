@@ -3,6 +3,7 @@ package collection
 import (
 	"context"
 	"net/http"
+	"strconv"
 	"uuid"
 
 	"github.com/Gilbike/shelfd/internal/core/api"
@@ -15,6 +16,7 @@ type service interface {
 	Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error)
 	Create(ctx context.Context, name string, userId int64) (*Collection, error)
 	InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error
+	RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error
 	Delete(ctx context.Context, collectionId uuid.UUID, userId int64) error
 }
 
@@ -34,6 +36,7 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux, pattern string, middlewares
 	mux.Handle("GET "+pattern+"/{id}", middlewares.HelperSecure(h.HandleCollectionGet))
 	mux.Handle("DELETE "+pattern+"/{id}", middlewares.HelperSecure(h.HandleCollectionDelete))
 	mux.Handle("POST "+pattern+"/{id}/books", middlewares.HelperSecure(h.HandleCollectionBookInsert))
+	mux.Handle("DELETE "+pattern+"/{id}/books/{bid}", middlewares.HelperSecure(h.HandleCollectionBookRemove))
 }
 
 func (h *Handler) HandleCollectionCreate(w http.ResponseWriter, r *http.Request) {
@@ -139,6 +142,36 @@ func (h *Handler) HandleCollectionDelete(w http.ResponseWriter, r *http.Request)
 	}
 
 	err = h.service.Delete(r.Context(), id, userId)
+	if err != nil {
+		api.Error(w, api.NewApiError(err))
+		return
+	}
+
+	api.JSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func (h *Handler) HandleCollectionBookRemove(w http.ResponseWriter, r *http.Request) {
+	collectionIdStr := r.PathValue("id")
+	collectionId, err := uuid.Parse(collectionIdStr)
+	if collectionIdStr == "" || err != nil {
+		api.Error(w, api.NewApiError(errs.ErrNotFound))
+		return
+	}
+
+	bookIdStr := r.PathValue("bid")
+	bookId, err := strconv.ParseInt(bookIdStr, 10, 64)
+	if err != nil || bookId <= 0 {
+		api.Error(w, api.NewApiError(errs.ErrNotFound))
+		return
+	}
+
+	userId, ok := middleware.UserIDFromContext(r.Context())
+	if !ok {
+		api.Error(w, api.NewApiError(errs.ErrUnauthenticated))
+		return
+	}
+
+	err = h.service.RemoveBook(r.Context(), collectionId, bookId, userId)
 	if err != nil {
 		api.Error(w, api.NewApiError(err))
 		return

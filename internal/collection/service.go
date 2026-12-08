@@ -14,6 +14,7 @@ type repository interface {
 	FetchForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Create(ctx context.Context, collection *Collection) error
 	InsertBook(ctx context.Context, collectionId string, bookId int64) error
+	RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64) error
 	Delete(ctx context.Context, collectionId uuid.UUID) error
 }
 
@@ -104,6 +105,21 @@ func (s *Service) InsertBook(ctx context.Context, collectionId string, bookId in
 	}
 
 	return nil
+}
+
+func (s *Service) RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error {
+	collection, err := s.Get(ctx, collectionId.String(), userId)
+	if err != nil {
+		return err
+	}
+
+	if collection.UserId != userId {
+		return errs.ErrForbidden
+	}
+
+	err = s.repository.RemoveBook(ctx, collectionId, bookId)
+
+	return err
 }
 
 func (s *Service) Delete(ctx context.Context, collectionId uuid.UUID, userId int64) error {
