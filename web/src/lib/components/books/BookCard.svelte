@@ -2,8 +2,18 @@
 	import { resolve } from '$app/paths';
 	import type { Book } from '$lib/api/types';
 	import { _ } from '$lib/i18n/index.svelte';
+	import { EllipsisVertical } from '@lucide/svelte';
+	import { DropdownMenu } from 'bits-ui';
+	import type { Snippet } from 'svelte';
+	import { fly } from 'svelte/transition';
 
-	const { id, title, authors, pages, cover_url }: Book = $props();
+	interface BookCardProps {
+		dropdown?: { onselect: () => void; button: Snippet<[{ props: Record<string, unknown> }]> }[];
+	}
+
+	type Props = Book & BookCardProps;
+
+	const { id, title, authors, pages, cover_url, dropdown }: Props = $props();
 </script>
 
 <a
@@ -23,9 +33,42 @@
 			{/if}
 		</div>
 	</div>
-	<div class="h-fit border-t border-border p-2">
-		<p>{title}</p>
-		<p class="text-sm text-foreground/60">{authors.join(', ')}</p>
-		<p>{_('books.pages', { pages })}</p>
+	<div class="flex flex-row items-start justify-between border-t border-border p-2">
+		<div class="h-fit">
+			<p>{title}</p>
+			<p class="text-sm text-foreground/60">{authors.join(', ')}</p>
+			<p>{_('books.pages', { pages })}</p>
+		</div>
+		{#if dropdown !== undefined}
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger class="cursor-pointer rounded p-1">
+					<EllipsisVertical size={20} />
+				</DropdownMenu.Trigger>
+
+				<DropdownMenu.Portal>
+					<DropdownMenu.Content side="left" align="start" sideOffset={8} forceMount>
+						{#snippet child({ wrapperProps, props, open })}
+							{#if open}
+								<div {...wrapperProps}>
+									<div
+										{...props}
+										class="w-48 *:not-last:mb-1"
+										transition:fly={{ duration: 160, opacity: 0, x: 20 }}
+									>
+										{#each dropdown as item, index (index)}
+											<DropdownMenu.Item onSelect={item.onselect}>
+												{#snippet child({ props })}
+													{@render item.button({ props })}
+												{/snippet}
+											</DropdownMenu.Item>
+										{/each}
+									</div>
+								</div>
+							{/if}
+						{/snippet}
+					</DropdownMenu.Content>
+				</DropdownMenu.Portal>
+			</DropdownMenu.Root>
+		{/if}
 	</div>
 </a>

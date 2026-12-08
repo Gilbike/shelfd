@@ -21,7 +21,8 @@
 		"save": "Save",
 		"create": "Create",
 		"close": "Close",
-		"cancel": "Cancel"
+		"cancel": "Cancel",
+		"remove": "Remove"
 	},
 	"profile": {
 		"profile": "Profile",
