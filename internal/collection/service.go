@@ -89,10 +89,15 @@ func (s *Service) Update(ctx context.Context, id uuid.UUID, payload updatePayloa
 
 	if payload.name != nil {
 		fields["name"] = *payload.name
+		collection.Name = *payload.name
 	}
 
 	if len(fields) == 0 {
 		return errs.ErrInvalidInput
+	}
+
+	if err = collection.Validate(); err != nil {
+		return err
 	}
 
 	err = s.repository.Update(ctx, id, fields)
