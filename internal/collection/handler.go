@@ -13,10 +13,10 @@ import (
 
 type service interface {
 	ListForUser(ctx context.Context, userId int64) ([]Collection, error)
-	Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error)
+	Get(ctx context.Context, collectionId uuid.UUID, userId int64) (*collectionDetailedResponse, error)
 	Create(ctx context.Context, name string, userId int64) (*Collection, error)
 	Update(ctx context.Context, id uuid.UUID, payload updatePayload, userId int64) error
-	InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error
+	InsertBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error
 	RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error
 	Delete(ctx context.Context, collectionId uuid.UUID, userId int64) error
 }
@@ -65,7 +65,8 @@ func (h *Handler) HandleCollectionCreate(w http.ResponseWriter, r *http.Request)
 
 func (h *Handler) HandleCollectionGet(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
-	if idStr == "" {
+	id, err := uuid.Parse(idStr)
+	if idStr == "" || err != nil {
 		api.Error(w, api.NewApiError(errs.ErrNotFound))
 		return
 	}
@@ -76,7 +77,7 @@ func (h *Handler) HandleCollectionGet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	collection, err := h.service.Get(r.Context(), idStr, userId)
+	collection, err := h.service.Get(r.Context(), id, userId)
 	if err != nil {
 		api.Error(w, api.NewApiError(err))
 		return
@@ -132,7 +133,8 @@ func (h *Handler) HandleCollectionUpdate(w http.ResponseWriter, r *http.Request)
 
 func (h *Handler) HandleCollectionBookInsert(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
-	if idStr == "" {
+	id, err := uuid.Parse(idStr)
+	if idStr == "" || err != nil {
 		api.Error(w, api.NewApiError(errs.ErrNotFound))
 		return
 	}
@@ -149,7 +151,7 @@ func (h *Handler) HandleCollectionBookInsert(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	err = h.service.InsertBook(r.Context(), idStr, body.BookId, userId)
+	err = h.service.InsertBook(r.Context(), id, body.BookId, userId)
 	if err != nil {
 		api.Error(w, api.NewApiError(err))
 		return

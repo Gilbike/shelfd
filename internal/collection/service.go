@@ -12,11 +12,11 @@ import (
 )
 
 type repository interface {
-	FindById(ctx context.Context, collectionId string) (*Collection, error)
+	FindById(ctx context.Context, collectionId uuid.UUID) (*Collection, error)
 	FetchForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Create(ctx context.Context, collection *Collection) error
 	Update(ctx context.Context, id uuid.UUID, dirtyFields map[string]any) error
-	InsertBook(ctx context.Context, collectionId string, bookId int64) error
+	InsertBook(ctx context.Context, collectionId uuid.UUID, bookId int64) error
 	RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64) error
 	Delete(ctx context.Context, collectionId uuid.UUID) error
 }
@@ -76,7 +76,7 @@ func (s *Service) ListForUser(ctx context.Context, userId int64) ([]Collection, 
 }
 
 func (s *Service) Update(ctx context.Context, id uuid.UUID, payload updatePayload, userId int64) error {
-	collection, err := s.Get(ctx, id.String(), userId)
+	collection, err := s.Get(ctx, id, userId)
 	if err != nil {
 		return err
 	}
@@ -105,7 +105,7 @@ func (s *Service) Update(ctx context.Context, id uuid.UUID, payload updatePayloa
 	return err
 }
 
-func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error) {
+func (s *Service) Get(ctx context.Context, collectionId uuid.UUID, userId int64) (*collectionDetailedResponse, error) {
 	collection, err := s.repository.FindById(ctx, collectionId)
 	if err != nil {
 		return nil, err
@@ -126,7 +126,7 @@ func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*
 	}, nil
 }
 
-func (s *Service) InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error {
+func (s *Service) InsertBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error {
 	collection, err := s.Get(ctx, collectionId, userId)
 	if err != nil {
 		return err
@@ -145,7 +145,7 @@ func (s *Service) InsertBook(ctx context.Context, collectionId string, bookId in
 }
 
 func (s *Service) RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error {
-	collection, err := s.Get(ctx, collectionId.String(), userId)
+	collection, err := s.Get(ctx, collectionId, userId)
 	if err != nil {
 		return err
 	}
@@ -160,7 +160,7 @@ func (s *Service) RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId
 }
 
 func (s *Service) Delete(ctx context.Context, collectionId uuid.UUID, userId int64) error {
-	collection, err := s.Get(ctx, collectionId.String(), userId)
+	collection, err := s.Get(ctx, collectionId, userId)
 	if err != nil {
 		return err
 	}

@@ -64,7 +64,7 @@ func (r *Repository) FetchForUser(ctx context.Context, userId int64) ([]Collecti
 	return collections, nil
 }
 
-func (r *Repository) FindById(ctx context.Context, collectionId string) (*Collection, error) {
+func (r *Repository) FindById(ctx context.Context, collectionId uuid.UUID) (*Collection, error) {
 	const query = `
 		SELECT id, name, user_id, created_at, updated_at
 		FROM collections
@@ -126,7 +126,7 @@ func (r *Repository) Update(ctx context.Context, id uuid.UUID, dirtyFields map[s
 	return nil
 }
 
-func (r *Repository) InsertBook(ctx context.Context, collectionId string, bookId int64) error {
+func (r *Repository) InsertBook(ctx context.Context, collectionId uuid.UUID, bookId int64) error {
 	const query = `
 		INSERT INTO collection_books (collection_id, book_id)
 		VALUES (?, ?);
