@@ -7,3 +7,7 @@ type createRequest struct {
 type bookInsertRequest struct {
 	BookId int64 `json:"book_id"`
 }
+
+type updateRequest struct {
+	Name *string `json:"name"`
+}

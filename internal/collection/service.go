@@ -1,5 +1,7 @@
 package collection
 
+// FIXME: for checking permissions the .Get method is resource wasting, because it fetches all the books on every request, thus making large collections slow to update, delete or add/remove books
+
 import (
 	"context"
 	"time"
@@ -13,6 +15,7 @@ type repository interface {
 	FindById(ctx context.Context, collectionId string) (*Collection, error)
 	FetchForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Create(ctx context.Context, collection *Collection) error
+	Update(ctx context.Context, id uuid.UUID, dirtyFields map[string]any) error
 	InsertBook(ctx context.Context, collectionId string, bookId int64) error
 	RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64) error
 	Delete(ctx context.Context, collectionId uuid.UUID) error
@@ -20,6 +23,10 @@ type repository interface {
 
 type bookRepository interface {
 	FetchForCollection(ctx context.Context, collectionId uuid.UUID) ([]book.Book, error)
+}
+
+type updatePayload struct {
+	name *string
 }
 
 type Service struct {
@@ -66,6 +73,31 @@ func (s *Service) ListForUser(ctx context.Context, userId int64) ([]Collection, 
 	}
 
 	return collections, nil
+}
+
+func (s *Service) Update(ctx context.Context, id uuid.UUID, payload updatePayload, userId int64) error {
+	collection, err := s.Get(ctx, id.String(), userId)
+	if err != nil {
+		return err
+	}
+
+	if collection.UserId != userId {
+		return errs.ErrForbidden
+	}
+
+	fields := make(map[string]any)
+
+	if payload.name != nil {
+		fields["name"] = *payload.name
+	}
+
+	if len(fields) == 0 {
+		return errs.ErrInvalidInput
+	}
+
+	err = s.repository.Update(ctx, id, fields)
+
+	return err
 }
 
 func (s *Service) Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error) {

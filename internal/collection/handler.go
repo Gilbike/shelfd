@@ -15,6 +15,7 @@ type service interface {
 	ListForUser(ctx context.Context, userId int64) ([]Collection, error)
 	Get(ctx context.Context, collectionId string, userId int64) (*collectionDetailedResponse, error)
 	Create(ctx context.Context, name string, userId int64) (*Collection, error)
+	Update(ctx context.Context, id uuid.UUID, payload updatePayload, userId int64) error
 	InsertBook(ctx context.Context, collectionId string, bookId int64, userId int64) error
 	RemoveBook(ctx context.Context, collectionId uuid.UUID, bookId int64, userId int64) error
 	Delete(ctx context.Context, collectionId uuid.UUID, userId int64) error
@@ -34,6 +35,7 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux, pattern string, middlewares
 	mux.Handle("POST "+pattern, middlewares.HelperSecure(h.HandleCollectionCreate))
 	mux.Handle("GET "+pattern+"/me", middlewares.HelperSecure(h.HandleCollectionListForUser))
 	mux.Handle("GET "+pattern+"/{id}", middlewares.HelperSecure(h.HandleCollectionGet))
+	mux.Handle("PATCH "+pattern+"/{id}", middlewares.HelperSecure(h.HandleCollectionUpdate))
 	mux.Handle("DELETE "+pattern+"/{id}", middlewares.HelperSecure(h.HandleCollectionDelete))
 	mux.Handle("POST "+pattern+"/{id}/books", middlewares.HelperSecure(h.HandleCollectionBookInsert))
 	mux.Handle("DELETE "+pattern+"/{id}/books/{bid}", middlewares.HelperSecure(h.HandleCollectionBookRemove))
@@ -97,6 +99,35 @@ func (h *Handler) HandleCollectionListForUser(w http.ResponseWriter, r *http.Req
 	}
 
 	api.JSON(w, http.StatusOK, userCollectionsRepsonse{TotalCount: len(collections), Data: collections})
+}
+
+func (h *Handler) HandleCollectionUpdate(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, err := uuid.Parse(idStr)
+	if err != nil || idStr == "" {
+		api.Error(w, api.NewApiError(errs.ErrNotFound))
+		return
+	}
+
+	request, err := api.FromBody[updateRequest](r.Body)
+	if err != nil {
+		api.Error(w, api.NewApiError(err))
+		return
+	}
+
+	userId, ok := middleware.UserIDFromContext(r.Context())
+	if !ok {
+		api.Error(w, api.NewApiError(errs.ErrUnauthenticated))
+		return
+	}
+
+	err = h.service.Update(r.Context(), id, updatePayload{name: request.Name}, userId)
+	if err != nil {
+		api.Error(w, api.NewApiError(err))
+		return
+	}
+
+	api.JSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
 func (h *Handler) HandleCollectionBookInsert(w http.ResponseWriter, r *http.Request) {

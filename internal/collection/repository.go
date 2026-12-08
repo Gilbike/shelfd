@@ -5,12 +5,17 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 	"uuid"
 
 	"github.com/Gilbike/shelfd/internal/core/errs"
 	"modernc.org/sqlite"
 	sqlite3 "modernc.org/sqlite/lib"
 )
+
+var updateFieldAllowList = map[string]bool{
+	"name": true,
+}
 
 type Repository struct {
 	db *sql.DB
@@ -94,6 +99,33 @@ func (r *Repository) Create(ctx context.Context, collection *Collection) error {
 	return nil
 }
 
+func (r *Repository) Update(ctx context.Context, id uuid.UUID, dirtyFields map[string]any) error {
+	fields, values, err := r.sanitizeFields(dirtyFields)
+	if err != nil {
+		return err
+	}
+	values = append(values, id)
+
+	//nolint:gosec // disable G201 // Safety: values and fields are sanitized with sanitizeFields
+	query := fmt.Sprintf("UPDATE collections SET %s WHERE id = ?", fields)
+	//nolint:gosec // disable G701 // Safety: values and fields are sanitized with sanitizeFields
+	result, err := r.db.ExecContext(ctx, query, values...)
+	if err != nil {
+		return fmt.Errorf("failed to update collection %d: %w", id, err)
+	}
+
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return fmt.Errorf("failed to update collection: %w", err)
+	}
+
+	if affected == 0 {
+		return errs.ErrNotFound
+	}
+
+	return nil
+}
+
 func (r *Repository) InsertBook(ctx context.Context, collectionId string, bookId int64) error {
 	const query = `
 		INSERT INTO collection_books (collection_id, book_id)
@@ -157,4 +189,24 @@ func (r *Repository) Delete(ctx context.Context, collectionId uuid.UUID) error {
 	}
 
 	return nil
+}
+
+// TODO: get slices and remove hardcoded capacity (derived from: updateFieldAllowList)
+func (r *Repository) sanitizeFields(fields map[string]any) (string, []any, error) {
+	keys := make([]string, 0, len(fields))
+	values := make([]any, 0, len(fields)+1)
+
+	for field, val := range fields {
+		if !updateFieldAllowList[field] {
+			continue
+		}
+		keys = append(keys, fmt.Sprintf("%s = ?", field))
+		values = append(values, val)
+	}
+
+	if len(keys) == 0 {
+		return "", nil, errors.New("no valid fields")
+	}
+
+	return strings.Join(keys, ", "), values, nil
 }
