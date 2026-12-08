@@ -22,7 +22,8 @@
 		"create": "Create",
 		"close": "Close",
 		"cancel": "Cancel",
-		"remove": "Remove"
+		"remove": "Remove",
+		"rename": "Rename"
 	},
 	"profile": {
 		"profile": "Profile",
@@ -55,7 +56,8 @@
 		"create": "Create collection",
 		"create_description": "Custom shelf to keep related books in the same place",
 		"add_to": "Add to collection",
-		"select_placeholder": "Select a collection"
+		"select_placeholder": "Select a collection",
+		"rename": "Rename collection"
 	},
 	"errors": {
 		"required": "Field is required",

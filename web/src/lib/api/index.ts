@@ -21,6 +21,7 @@ const apiRoutes = {
 	'books.shelf.set': { path: '/v1/books/{id}/shelf', method: 'PUT' },
 	'collections.create': { path: '/v1/collections', method: 'POST' },
 	'collections.get': { path: '/v1/collections/{id}', method: 'GET' },
+	'collections.update': { path: '/v1/collections/{id}', method: 'PATCH' },
 	'collections.books.add': { path: '/v1/collections/{id}/books', method: 'POST' },
 	'collections.books.delete': { path: '/v1/collections/{id}/books/{bid}', method: 'DELETE' },
 	'collections.delete': { path: '/v1/collections/{id}', method: 'DELETE' }

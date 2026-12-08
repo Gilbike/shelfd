@@ -4,6 +4,7 @@
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
 	import BookCard from '$lib/components/books/BookCard.svelte';
+	import CollectionRenameDialog from '$lib/components/collections/CollectionRenameDialog.svelte';
 	import Button from '$lib/components/shared/Button.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { _ } from '$lib/i18n/index.svelte';
@@ -53,6 +54,11 @@
 								class="w-48 *:not-last:mb-1"
 								transition:fly={{ duration: 160, opacity: 0, x: 20 }}
 							>
+								<DropdownMenu.Item>
+									{#snippet child()}
+										<CollectionRenameDialog collectionId={data.collection.id} />
+									{/snippet}
+								</DropdownMenu.Item>
 								<DropdownMenu.Item onSelect={handleDeleteClick}>
 									{#snippet child({ props })}
 										<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
