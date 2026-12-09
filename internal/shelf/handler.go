@@ -43,18 +43,18 @@ func (h *Handler) HandleBookShelfSet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	request, err := api.FromBody[collectionSetRequest](r.Body)
+	request, err := api.FromBody[shelfSetRequest](r.Body)
 	if err != nil {
 		api.Error(w, api.NewApiError(err))
 		return
 	}
 
 	userBook := &UserBook{
-		UserId:         userId,
-		BookId:         bookId,
-		ShelfName: request.Collection,
-		CreatedAt:      time.Now(),
-		UpdatedAt:      time.Now(),
+		UserId:    userId,
+		BookId:    bookId,
+		ShelfName: request.Shelf,
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
 	}
 
 	err = h.service.SetBookShelf(r.Context(), userBook)

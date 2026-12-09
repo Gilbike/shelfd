@@ -7,16 +7,16 @@ import (
 	"github.com/Gilbike/shelfd/internal/core/errs"
 )
 
-func TestCollectionNameValidation(t *testing.T) {
+func TestShelfNameValidation(t *testing.T) {
 	mock := UserBook{
-		UserId:         1,
-		BookId:         2,
+		UserId:    1,
+		BookId:    2,
 		ShelfName: "invalid_name",
 	}
 
-	err := mock.IsCollectionNameValid()
+	err := mock.IsShelfNameValid()
 
 	if !errors.Is(err, errs.ErrInvalidInput) {
-		t.Errorf(`CollectionName = %+v, expected invalid input error`, mock.ShelfName)
+		t.Errorf(`ShelfName = %+v, expected invalid input error`, mock.ShelfName)
 	}
 }

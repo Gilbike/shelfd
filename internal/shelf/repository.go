@@ -21,25 +21,25 @@ func NewRepository(db *sql.DB) *Repository {
 
 func (r *Repository) FetchBookShelfForUser(ctx context.Context, userId int64, bookId int64) (string, error) {
 	const query = `
-		SELECT collection
+		SELECT shelf
 		FROM user_books
 		WHERE user_id = ? AND book_id = ?;
 	`
 
-	var collection string
+	var shelf string
 
 	row := r.db.QueryRowContext(ctx, query, userId, bookId)
 	if err := row.Err(); err != nil {
-		return "", fmt.Errorf("failed to get book collection for user: %w", err)
+		return "", fmt.Errorf("failed to get book shelf for user: %w", err)
 	}
-	if err := row.Scan(&collection); err != nil {
+	if err := row.Scan(&shelf); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return "", errs.ErrNotFound
 		}
-		return "", fmt.Errorf("failed to get collection by user and book: %w", err)
+		return "", fmt.Errorf("failed to get shelf by user and book: %w", err)
 	}
 
-	return collection, nil
+	return shelf, nil
 }
 
 func (r *Repository) FetchBookUserCount(ctx context.Context, bookId int64) (int64, error) {
@@ -59,15 +59,15 @@ func (r *Repository) FetchBookUserCount(ctx context.Context, bookId int64) (int6
 	return count, nil
 }
 
-func (r *Repository) UpsertShelf(ctx context.Context, userId int64, bookId int64, collection string) error {
+func (r *Repository) UpsertShelf(ctx context.Context, userId int64, bookId int64, shelf string) error {
 	const query = `
-		INSERT INTO user_books (user_id, book_id, collection)
+		INSERT INTO user_books (user_id, book_id, shelf)
 		VALUES (?, ?, ?)
 		ON CONFLICT(user_id, book_id) DO UPDATE SET
-		collection = excluded.collection;
+		shelf = excluded.shelf;
 	`
 
-	_, err := r.db.ExecContext(ctx, query, userId, bookId, collection)
+	_, err := r.db.ExecContext(ctx, query, userId, bookId, shelf)
 	if err != nil {
 		var sqliteError *sqlite.Error
 		if errors.As(err, &sqliteError) {
@@ -76,7 +76,7 @@ func (r *Repository) UpsertShelf(ctx context.Context, userId int64, bookId int64
 				return errs.ErrNotFound
 			}
 		}
-		return fmt.Errorf("failed to insert book: %w", err)
+		return fmt.Errorf("failed to upsert book to shelf: %w", err)
 	}
 
 	return nil

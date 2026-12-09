@@ -23,9 +23,9 @@ type repository interface {
 	Update(ctx context.Context, id int64, dirtyFields map[string]any) error
 }
 
-type bookCollectionFetcher interface {
-	IsBookInCollection(ctx context.Context, bookId int64) (bool, error)
-	GetBookCollection(ctx context.Context, userId int64, bookId int64) *string
+type bookShelfFetcher interface {
+	IsBookInShelf(ctx context.Context, bookId int64) (bool, error)
+	GetBookShelf(ctx context.Context, userId int64, bookId int64) *string
 }
 
 type listFilters struct {
@@ -61,10 +61,10 @@ type updatePayload struct {
 
 type Service struct {
 	repository        repository
-	collectionFetcher bookCollectionFetcher
+	collectionFetcher bookShelfFetcher
 }
 
-func NewService(repository repository, collectionFetcher bookCollectionFetcher) *Service {
+func NewService(repository repository, collectionFetcher bookShelfFetcher) *Service {
 	return &Service{
 		repository:        repository,
 		collectionFetcher: collectionFetcher,
@@ -104,7 +104,7 @@ func (s *Service) Get(ctx context.Context, userId int64, bookId int64) (*Book, e
 		return nil, err
 	}
 
-	collection := s.collectionFetcher.GetBookCollection(ctx, userId, bookId)
+	collection := s.collectionFetcher.GetBookShelf(ctx, userId, bookId)
 	book.Shelf = collection
 
 	return book, nil
@@ -206,7 +206,7 @@ func (s *Service) Update(ctx context.Context, id int64, payload updatePayload) e
 }
 
 func (s *Service) Delete(ctx context.Context, id int64) error {
-	hasUsers, err := s.collectionFetcher.IsBookInCollection(ctx, id)
+	hasUsers, err := s.collectionFetcher.IsBookInShelf(ctx, id)
 	if err != nil {
 		return err
 	}

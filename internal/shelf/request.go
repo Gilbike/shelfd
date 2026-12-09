@@ -1,5 +1,5 @@
 package shelf
 
-type collectionSetRequest struct {
-	Collection string `json:"collection"`
+type shelfSetRequest struct {
+	Shelf string `json:"shelf"`
 }

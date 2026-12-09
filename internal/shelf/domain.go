@@ -18,7 +18,7 @@ type UserBook struct {
 }
 
 // TODO: improve error message
-func (ub *UserBook) IsCollectionNameValid() error {
+func (ub *UserBook) IsShelfNameValid() error {
 	if slices.Contains(validShelfs, ub.ShelfName) {
 		return nil
 	}

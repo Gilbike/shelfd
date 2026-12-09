@@ -123,7 +123,7 @@ func (r *Repository) FetchAll(ctx context.Context, p pagination, s sorting) ([]B
 // TODO: add collection filter
 func (r *Repository) FetchForUser(ctx context.Context, userId int64) ([]Book, error) {
 	const query = `
-		SELECT id, title, authors, pages, isbn, cover_url, published_year, description, collection, books.created_at, books.updated_at
+		SELECT id, title, authors, pages, isbn, cover_url, published_year, description, shelf, books.created_at, books.updated_at
 		FROM books
 		INNER JOIN user_books ON books.id = user_books.book_id
 		WHERE user_books.user_id = ?;

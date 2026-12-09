@@ -37,9 +37,9 @@
 		goto(resolve('/(app)/books'));
 	}
 
-	async function handleCollectionClick(collection: string) {
+	async function handleShelfClick(shelf: string) {
 		const result = await api(apiRoute('books.shelf.set', { id }), {
-			body: JSON.stringify({ collection })
+			body: JSON.stringify({ shelf })
 		});
 		if (isApiError(result)) {
 			// TODO: implment feedback
@@ -136,25 +136,25 @@
 								>
 									<DropdownMenu.Item
 										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleCollectionClick('want_to_read')}
+										onSelect={() => handleShelfClick('want_to_read')}
 									>
 										{@render collectionBadge('want_to_read')}
 									</DropdownMenu.Item>
 									<DropdownMenu.Item
 										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleCollectionClick('currently_reading')}
+										onSelect={() => handleShelfClick('currently_reading')}
 									>
 										{@render collectionBadge('currently_reading')}
 									</DropdownMenu.Item>
 									<DropdownMenu.Item
 										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleCollectionClick('backlog')}
+										onSelect={() => handleShelfClick('backlog')}
 									>
 										{@render collectionBadge('backlog')}
 									</DropdownMenu.Item>
 									<DropdownMenu.Item
 										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleCollectionClick('completed')}
+										onSelect={() => handleShelfClick('completed')}
 									>
 										{@render collectionBadge('completed')}
 									</DropdownMenu.Item>
