@@ -6,8 +6,8 @@
 	import BookCard from '$lib/components/books/BookCard.svelte';
 	import CollectionCard from '$lib/components/collections/CollectionCard.svelte';
 	import Button from '$lib/components/shared/Button.svelte';
+	import Dialog from '$lib/components/shared/Dialog.svelte';
 	import FormInput from '$lib/components/shared/FormInput.svelte';
-	import Modal from '$lib/components/shared/Modal.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { enhance } from '$lib/enhance';
 	import { _ } from '$lib/i18n/index.svelte';
@@ -47,7 +47,7 @@
 <div class="flex h-full flex-col p-4">
 	<div class="flex flex-row items-center justify-between">
 		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
-		<Modal
+		<Dialog
 			bind:open
 			onconfirm={() => newCollectionForm?.requestSubmit()}
 			confirmLabel={_('actions.create')}
@@ -78,7 +78,7 @@
 			>
 				<FormInput label={_('common.name')} name="name" errors={errors['name']} />
 			</form>
-		</Modal>
+		</Dialog>
 	</div>
 	<Tabs.Root value="want_to_read">
 		<Tabs.List class="relative mb-2 flex w-full max-w-full flex-row gap-2 overflow-x-auto">

@@ -7,8 +7,8 @@
 	import { _ } from '$lib/i18n/index.svelte';
 	import { Pencil } from '@lucide/svelte';
 	import Button from '../shared/Button.svelte';
+	import Dialog from '../shared/Dialog.svelte';
 	import FormInput from '../shared/FormInput.svelte';
-	import Modal from '../shared/Modal.svelte';
 
 	interface CollectionRenameDialogProps {
 		collectionId: string;
@@ -34,7 +34,7 @@
 	}
 </script>
 
-<Modal bind:open confirmLabel={_('actions.rename')} onconfirm={() => form?.requestSubmit()}>
+<Dialog bind:open confirmLabel={_('actions.rename')} onconfirm={() => form?.requestSubmit()}>
 	{#snippet trigger({ props })}
 		<Button {...props} secondary class="flex flex-row items-center gap-2">
 			<Pencil size={16} />
@@ -56,4 +56,4 @@
 	>
 		<FormInput label={_('common.name')} name="name" errors={errors['name']} />
 	</form>
-</Modal>
+</Dialog>
