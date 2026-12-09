@@ -10,21 +10,23 @@
 
 @layer base {
 	:root {
-		--background: hsl(217, 0%, 96%);
-		--foreground: hsl(0, 0%, 4%);
-		--border: hsl(0, 0%, 80%);
-		--surface: hsl(0, 0%, 95%);
-		--secondary: hsl(0, 0%, 89%);
+		--background: hsl(50, 10%, 96%);
+		--surface: hsl(50, 15%, 95%);
+		--secondary: hsl(50, 25%, 89%);
 
-		--primary: hsl(108, 11%, 59%);
+		--foreground: hsl(40, 10%, 10%);
+		--border: rgba(55, 42, 25, 0.14);
+
+		--primary: hsl(42, 42%, 66%);
 	}
 
 	body[data-theme='dark'] {
-		--background: hsl(0, 0%, 7%);
-		--foreground: hsl(217, 0%, 96%);
-		--border: hsl(0, 0%, 20%);
-		--surface: hsl(0, 0%, 10%);
-		--secondary: hsl(0, 0%, 14%);
+		--background: hsl(50, 5%, 7%);
+		--surface: hsl(50, 5%, 10%);
+		--secondary: hsl(50, 5%, 15%);
+
+		--foreground: hsl(0, 0%, 96%);
+		--border: rgba(153, 136, 102, 0.22);
 	}
 
 	@theme inline {
@@ -58,10 +60,6 @@
 	@apply rounded bg-surface p-2;
 	@apply border border-border;
 	@apply shadow;
-}
-
-.panel {
-	@apply rounded border border-border bg-surface p-4;
 }
 
 .interactive-primary {
