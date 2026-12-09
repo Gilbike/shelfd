@@ -18,6 +18,7 @@
 		--border: rgba(55, 42, 25, 0.14);
 
 		--primary: hsl(42, 42%, 66%);
+		--primary-foreground: hsl(40, 10%, 10%);
 	}
 
 	body[data-theme='dark'] {
@@ -35,6 +36,7 @@
 		--color-border: var(--border);
 		--color-surface: var(--surface);
 		--color-primary: var(--primary);
+		--color-primary-foreground: var(--primary-foreground);
 		--color-secondary: var(--secondary);
 
 		--font-rubik: 'Rubik';
@@ -63,9 +65,18 @@
 }
 
 .interactive-primary {
-	@apply bg-primary/85 hover:bg-primary/95 active:bg-primary;
+	@apply bg-primary text-primary-foreground transition-colors hover:bg-primary/85 active:bg-primary/75;
 }
 
 .interactive-secondary {
-	@apply bg-secondary/85 hover:bg-secondary/95 active:bg-secondary;
+	@apply transition-colors;
+	background-color: var(--secondary);
+}
+
+.interactive-secondary:hover {
+	background-color: color-mix(in srgb, var(--secondary) 95%, var(--primary-foreground) 5%);
+}
+
+.interactive-secondary:active {
+	background-color: color-mix(in srgb, var(--secondary) 92%, var(--primary-foreground) 8%);
 }

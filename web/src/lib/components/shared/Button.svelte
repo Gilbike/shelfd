@@ -15,11 +15,7 @@
 	const { children, secondary = false, raw = false, ...rest }: Props = $props();
 
 	const styles = $derived(
-		clsx(
-			'rounded w-full p-1',
-			secondary ? 'interactive-secondary' : 'interactive-primary',
-			rest.class
-		)
+		clsx('rounded p-1', secondary ? 'interactive-secondary' : 'interactive-primary', rest.class)
 	);
 </script>
 
