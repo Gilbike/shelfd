@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+/*
+Custom design rules/tokens:
+	Muted text: text-foreground/60
+	Error text: text-red-700
+*/
+
 @font-face {
 	font-family: 'Rubik';
 	src: url('/fonts/rubik.ttf');
