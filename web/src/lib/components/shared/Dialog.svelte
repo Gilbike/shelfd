@@ -56,30 +56,30 @@
 	<Dialog.Portal>
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-black/75" />
 		<Dialog.Content
-			class="fixed top-[50%] left-[50%] z-50 h-fit min-w-11/12 translate-[-50%] rounded bg-background px-4 py-2 md:min-w-1/2 lg:min-w-1/4"
+			class="fixed top-[50%] left-[50%] z-50 h-fit min-w-11/12 translate-[-50%] rounded bg-background p-4 md:min-w-1/2 lg:min-w-1/4"
 		>
-			<Dialog.Title class="mt-2 flex flex-row items-center justify-between text-xl font-semibold">
+			<Dialog.Title class="flex flex-row items-center justify-between text-xl font-semibold">
 				{@render title()}
 			</Dialog.Title>
 			<Separator.Root
 				orientation="horizontal"
 				decorative={false}
-				class="my-4 h-0 border-t border-border bg-transparent"
+				class="mt-2 mb-4 h-0 border-t border-border bg-transparent"
 			/>
 			{#if description !== undefined}
-				<Dialog.Description class="mb-4 text-foreground/60">
+				<Dialog.Description class="mb-2 text-foreground/60">
 					{@render description()}
 				</Dialog.Description>
 			{/if}
 
 			{@render children?.()}
-			<div class="mt-4 flex flex-row items-center gap-2">
-				<Dialog.Close class="interactive-secondary flex-1 cursor-pointer rounded py-1">
-					{closeLabel}
-				</Dialog.Close>
+			<div class="mt-4 flex flex-col items-stretch gap-2">
 				{#if onconfirm !== undefined && confirmLabel !== undefined}
 					<Button class="flex-1" onclick={onconfirm}>{confirmLabel}</Button>
 				{/if}
+				<Dialog.Close class="interactive-secondary flex-1 cursor-pointer rounded py-1">
+					{closeLabel}
+				</Dialog.Close>
 			</div>
 		</Dialog.Content>
 	</Dialog.Portal>
