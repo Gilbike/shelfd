@@ -36,7 +36,7 @@
 	}
 </script>
 
-<h1 class="font-semibold">{_('auth.signup')}</h1>
+<h1 class="mb-1 font-semibold">{_('auth.signup')}</h1>
 <form
 	use:enhance={{
 		route: apiRoute('user.signup'),
