@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
+	import BookImage from '$lib/components/books/BookImage.svelte';
 	import CollectionBookAddDialog from '$lib/components/collections/CollectionBookAddDialog.svelte';
 	import Dropdown from '$lib/components/shared/Dropdown.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
@@ -49,19 +50,11 @@
 
 <Title text={title} />
 <div class="flex gap-4 p-4 not-md:flex-col">
-	{#if cover_url == null}
-		<div
-			class="flex aspect-1/1.5 w-full items-center justify-center rounded border border-dashed border-primary text-sm font-light text-foreground/60 not-md:mx-auto sm:max-w-1/2 sm:min-w-1/2 md:max-w-1/3 md:min-w-1/3 lg:max-w-1/4 lg:min-w-1/4 xl:max-w-1/5"
-		>
-			{_('books.no_cover')}
-		</div>
-	{:else}
-		<img
-			alt={title}
-			src={cover_url}
-			class="w-full rounded border border-border not-md:mx-auto sm:max-w-1/2 sm:min-w-1/2 md:max-w-1/3 md:min-w-1/3 lg:max-w-1/4 lg:min-w-1/4 xl:max-w-1/5"
-		/>
-	{/if}
+	<div
+		class="w-full not-md:mx-auto sm:max-w-1/2 sm:min-w-1/2 md:max-w-1/3 md:min-w-1/3 lg:max-w-1/4 lg:min-w-1/4 xl:max-w-1/5"
+	>
+		<BookImage url={cover_url} alt={title} />
+	</div>
 	<div class="flex-1">
 		<div class="flex flex-row items-center justify-between">
 			<div>
