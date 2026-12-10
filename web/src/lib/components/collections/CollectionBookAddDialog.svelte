@@ -64,7 +64,7 @@
 	}}
 >
 	{#snippet trigger({ props })}
-		<Button {...props} secondary class="flex flex-row items-center gap-2">
+		<Button {...props} secondary class="flex w-full flex-row items-center gap-1 px-2 py-1">
 			<Plus size={16} />
 			{_('collections.add_to')}
 		</Button>

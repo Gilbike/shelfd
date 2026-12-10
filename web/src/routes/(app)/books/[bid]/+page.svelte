@@ -4,8 +4,9 @@
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
 	import CollectionBookAddDialog from '$lib/components/collections/CollectionBookAddDialog.svelte';
-	import Button from '$lib/components/shared/Button.svelte';
+	import Dropdown from '$lib/components/shared/Dropdown.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
+	import type { SnippetProps } from '$lib/components/types';
 	import { _ } from '$lib/i18n/index.svelte';
 	import {
 		BookBookmark,
@@ -14,12 +15,9 @@
 		BookOpen,
 		BookOpenCheck,
 		ChevronDown,
-		EllipsisVertical,
 		Pencil,
 		Trash
 	} from '@lucide/svelte';
-	import { DropdownMenu } from 'bits-ui';
-	import { fly } from 'svelte/transition';
 	import type { LayoutProps } from './$types';
 
 	const { data }: LayoutProps = $props();
@@ -70,100 +68,47 @@
 				<h1 class="text-2xl font-bold">{title}</h1>
 				<p class="text-sm text-foreground/60">{authors.join(', ')}</p>
 			</div>
-			<DropdownMenu.Root>
-				<DropdownMenu.Trigger class="cursor-pointer rounded p-1">
-					<EllipsisVertical />
-				</DropdownMenu.Trigger>
-
-				<DropdownMenu.Content side="left" align="start" sideOffset={8} forceMount>
-					{#snippet child({ wrapperProps, props, open })}
-						{#if open}
-							<div {...wrapperProps}>
-								<div
-									{...props}
-									class="w-48 *:not-last:mb-1"
-									transition:fly={{ duration: 160, opacity: 0, x: 20 }}
-								>
-									<DropdownMenu.Item>
-										{#snippet child()}
-											<CollectionBookAddDialog bookId={id} />
-										{/snippet}
-									</DropdownMenu.Item>
-									<DropdownMenu.Item>
-										{#snippet child({ props })}
-											<a
-												{...props}
-												href={resolve('/(app)/books/[bid]/edit', { bid: id.toString() })}
-												class="interactive-secondary flex flex-row items-center gap-1 rounded p-1 px-2"
-											>
-												<Pencil size={16} />
-												{_('actions.edit')}
-											</a>
-										{/snippet}
-									</DropdownMenu.Item>
-									<DropdownMenu.Item onSelect={handleDeleteClick}>
-										{#snippet child({ props })}
-											<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
-												<Trash size={16} />
-												{_('actions.delete')}
-											</Button>
-										{/snippet}
-									</DropdownMenu.Item>
-								</div>
-							</div>
-						{/if}
-					{/snippet}
-				</DropdownMenu.Content>
-			</DropdownMenu.Root>
+			<Dropdown
+				content={{ side: 'left', sideOffset: 8, align: 'start' }}
+				items={[
+					{ type: 'button', child: bookAddToCollectionDropdownItem },
+					{ type: 'separator' },
+					{ type: 'button', child: bookEditDropdownItem },
+					{ type: 'button', content: bookDeleteDropdownItem, onselect: handleDeleteClick }
+				]}
+			/>
 		</div>
 		<div class="mt-2 flex w-fit flex-row overflow-hidden rounded border border-border">
 			<p class="flex flex-row items-center gap-2 border-r border-r-border px-2 py-2">
 				{@render collectionBadge(collectionName)}
 			</p>
-			<DropdownMenu.Root>
-				<DropdownMenu.Trigger class="interactive-secondary cursor-pointer px-2">
-					<ChevronDown />
-				</DropdownMenu.Trigger>
-
-				<DropdownMenu.Content side="bottom" align="end" sideOffset={8} forceMount>
-					{#snippet child({ wrapperProps, props, open })}
-						{#if open}
-							<div {...wrapperProps}>
-								<div
-									{...props}
-									class="w-48 *:not-last:mb-1"
-									transition:fly={{ duration: 160, opacity: 0, y: -20 }}
-								>
-									<DropdownMenu.Item
-										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleShelfClick('want_to_read')}
-									>
-										{@render collectionBadge('want_to_read')}
-									</DropdownMenu.Item>
-									<DropdownMenu.Item
-										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleShelfClick('currently_reading')}
-									>
-										{@render collectionBadge('currently_reading')}
-									</DropdownMenu.Item>
-									<DropdownMenu.Item
-										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleShelfClick('backlog')}
-									>
-										{@render collectionBadge('backlog')}
-									</DropdownMenu.Item>
-									<DropdownMenu.Item
-										class="interactive-secondary flex cursor-pointer flex-row items-center gap-1 rounded p-1 px-2"
-										onSelect={() => handleShelfClick('completed')}
-									>
-										{@render collectionBadge('completed')}
-									</DropdownMenu.Item>
-								</div>
-							</div>
-						{/if}
-					{/snippet}
-				</DropdownMenu.Content>
-			</DropdownMenu.Root>
+			<Dropdown
+				triggerChild={ChevronDown}
+				trigger={{ class: 'interactive-secondary cursor-pointer px-2' }}
+				content={{ side: 'bottom', align: 'end', sideOffset: 8 }}
+				items={[
+					{
+						type: 'button',
+						content: bookWantToRead,
+						onselect: () => handleShelfClick('want_to_read')
+					},
+					{
+						type: 'button',
+						content: bookCurrentlyReading,
+						onselect: () => handleShelfClick('currently_reading')
+					},
+					{
+						type: 'button',
+						content: bookBacklog,
+						onselect: () => handleShelfClick('backlog')
+					},
+					{
+						type: 'button',
+						content: bookCompleted,
+						onselect: () => handleShelfClick('completed')
+					}
+				]}
+			/>
 		</div>
 
 		{#if description}
@@ -199,4 +144,40 @@
 		<BookDashed size={16} />
 		{_('books.shelfs.not_added')}
 	{/if}
+{/snippet}
+
+{#snippet bookAddToCollectionDropdownItem()}
+	<CollectionBookAddDialog bookId={id} />
+{/snippet}
+
+{#snippet bookEditDropdownItem({ props }: SnippetProps)}
+	<a
+		{...props}
+		href={resolve('/(app)/books/[bid]/edit', { bid: id.toString() })}
+		class="interactive-secondary flex w-full flex-row items-center gap-1 rounded p-1 px-2"
+	>
+		<Pencil size={16} />
+		{_('actions.edit')}
+	</a>
+{/snippet}
+
+{#snippet bookDeleteDropdownItem()}
+	<Trash size={16} />
+	{_('actions.delete')}
+{/snippet}
+
+{#snippet bookWantToRead()}
+	{@render collectionBadge('want_to_read')}
+{/snippet}
+
+{#snippet bookCurrentlyReading()}
+	{@render collectionBadge('currently_reading')}
+{/snippet}
+
+{#snippet bookBacklog()}
+	{@render collectionBadge('backlog')}
+{/snippet}
+
+{#snippet bookCompleted()}
+	{@render collectionBadge('completed')}
 {/snippet}

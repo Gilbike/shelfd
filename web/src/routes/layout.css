@@ -64,12 +64,6 @@ Custom design rules/tokens:
 	@apply cursor-pointer;
 }
 
-[data-dropdown-menu-content] {
-	@apply rounded bg-surface p-2;
-	@apply border border-border;
-	@apply shadow;
-}
-
 .interactive-primary {
 	@apply bg-primary text-primary-foreground transition-colors hover:bg-primary/85 active:bg-primary/75;
 }
