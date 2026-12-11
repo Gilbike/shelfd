@@ -79,7 +79,7 @@ Download the latest executable for your platfrom from [Releases][releases_url] p
 # Linux (arm64)
 ./shelfd-linux-arm64
 
-# Window
+# Windows
 ./shelfd-windows-amd64.exe
 ```
 
