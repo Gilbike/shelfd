@@ -7,7 +7,7 @@
 	const { page, count, onPageChange }: Props = $props();
 </script>
 
-<Pagination.Root {page} class="mt-4 self-center" {count} {onPageChange}>
+<Pagination.Root {page} class="mt-2 self-center md:mt-4" {count} {onPageChange}>
 	{#snippet children({ pages })}
 		<div class="flex items-center">
 			<Pagination.PrevButton
