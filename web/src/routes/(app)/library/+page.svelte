@@ -1,15 +1,8 @@
 <script lang="ts">
-	import { invalidate } from '$app/navigation';
-	import { apiRoute } from '$lib/api';
-	import { ERROR_CODES } from '$lib/api/error';
-	import type { ApiError, ApiValidationError } from '$lib/api/types';
-	import BookCard from '$lib/components/books/BookCard.svelte';
+	import BookGrid from '$lib/components/books/BookGrid.svelte';
 	import CollectionCard from '$lib/components/collections/CollectionCard.svelte';
-	import Button from '$lib/components/shared/Button.svelte';
-	import FormInput from '$lib/components/shared/FormInput.svelte';
-	import Modal from '$lib/components/shared/Modal.svelte';
+	import LibraryNewCollectionDialog from '$lib/components/library/LibraryNewCollectionDialog.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
-	import { enhance } from '$lib/enhance';
 	import { _ } from '$lib/i18n/index.svelte';
 	import {
 		BookBookmark,
@@ -29,56 +22,13 @@
 	const tabData = $derived.by(() =>
 		Object.fromEntries(tabs.map((tab) => [tab, data.books.filter((x) => x.shelf === tab)]))
 	);
-
-	let open = $state(false);
-	let newCollectionForm: HTMLFormElement | undefined = $state();
-	let errors: Record<string, ApiValidationError[]> = $state({});
-
-	function handleError(error: ApiError) {
-		if (error.code === ERROR_CODES.INVALID_INPUT) {
-			errors = Object.fromEntries(
-				Object.entries(error.details!).map((err) => [err[0], err[1] as ApiValidationError[]])
-			);
-		}
-	}
 </script>
 
 <Title text={_('profile.library')} />
-<div class="flex h-full flex-col p-4">
-	<div class="flex flex-row items-center justify-between">
+<div class="flex h-full flex-col p-2 md:p-4">
+	<div class="flex items-center justify-between not-md:mb-2 not-md:flex-col not-md:items-start">
 		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
-		<Modal
-			bind:open
-			onconfirm={() => newCollectionForm?.requestSubmit()}
-			confirmLabel={_('actions.create')}
-		>
-			{#snippet trigger({ props })}
-				<Button {...props} class="w-fit! px-2 py-1">{_('collections.create')}</Button>
-			{/snippet}
-
-			{#snippet title()}
-				{_('collections.create')}
-			{/snippet}
-
-			{#snippet description()}
-				{_('collections.create_description')}
-			{/snippet}
-
-			<form
-				bind:this={newCollectionForm}
-				use:enhance={{
-					route: apiRoute('collections.create'),
-					onError: handleError,
-					onSuccess: async () => {
-						open = false;
-						await invalidate('data:collections');
-					}
-				}}
-				class="flex flex-col gap-2"
-			>
-				<FormInput label={_('common.name')} name="name" errors={errors['name']} />
-			</form>
-		</Modal>
+		<LibraryNewCollectionDialog />
 	</div>
 	<Tabs.Root value="want_to_read">
 		<Tabs.List class="relative mb-2 flex w-full max-w-full flex-row gap-2 overflow-x-auto">
@@ -101,13 +51,7 @@
 		</Tabs.List>
 		{#each tabs as tab (tab)}
 			<Tabs.Content value={tab}>
-				<div
-					class="grid min-h-0 flex-1 auto-rows-max grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-				>
-					{#each tabData[tab] as book (book.id)}
-						<BookCard {...book} />
-					{/each}
-				</div>
+				<BookGrid books={tabData[tab]} />
 			</Tabs.Content>
 		{/each}
 		<Tabs.Content value="collections">

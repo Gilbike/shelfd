@@ -5,7 +5,7 @@
 	import { _ } from '$lib/i18n/index.svelte';
 	import { Plus } from '@lucide/svelte';
 	import Button from '../shared/Button.svelte';
-	import Modal from '../shared/Modal.svelte';
+	import Dialog from '../shared/Dialog.svelte';
 	import Select from '../shared/Select.svelte';
 
 	interface CollectionBookAddDialogProps {
@@ -55,7 +55,7 @@
 	}
 </script>
 
-<Modal
+<Dialog
 	bind:open
 	confirmLabel={_('actions.add')}
 	onconfirm={() => submitAdd()}
@@ -64,7 +64,7 @@
 	}}
 >
 	{#snippet trigger({ props })}
-		<Button {...props} secondary class="flex flex-row items-center gap-2">
+		<Button {...props} secondary class="flex w-full flex-row items-center gap-1 px-2 py-1">
 			<Plus size={16} />
 			{_('collections.add_to')}
 		</Button>
@@ -80,4 +80,4 @@
 		items={userCollections}
 		class="w-full"
 	/>
-</Modal>
+</Dialog>

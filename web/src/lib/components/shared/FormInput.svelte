@@ -31,11 +31,19 @@
 			<span>({_('common.optional')})</span>
 		{/if}
 	</Label.Root>
-	<input aria-labelledby={`${rest.name}-label`} bind:value class={styles} {...rest} />
+	<input
+		aria-labelledby={`${rest.name}-label`}
+		bind:value
+		class={styles}
+		id={rest.name}
+		{...rest}
+	/>
 	{#if errors}
 		<ul>
 			{#each errors as error, index (index)}
-				<li class="text-sm leading-tight font-light text-red-600">{_(error.code, error.params)}</li>
+				<li class="text-sm leading-tight font-light text-red-700">
+					{_(error.code, error.params)}
+				</li>
 			{/each}
 		</ul>
 	{/if}

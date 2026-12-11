@@ -3,14 +3,12 @@
 	import { resolve } from '$app/paths';
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
-	import BookCard from '$lib/components/books/BookCard.svelte';
+	import BookGrid from '$lib/components/books/BookGrid.svelte';
 	import CollectionRenameDialog from '$lib/components/collections/CollectionRenameDialog.svelte';
-	import Button from '$lib/components/shared/Button.svelte';
+	import Dropdown from '$lib/components/shared/Dropdown.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { _ } from '$lib/i18n/index.svelte';
-	import { EllipsisVertical, Eraser, Trash } from '@lucide/svelte';
-	import { DropdownMenu } from 'bits-ui';
-	import { fly } from 'svelte/transition';
+	import { Eraser, Trash } from '@lucide/svelte';
 	import type { PageProps } from './$types';
 
 	const { data }: PageProps = $props();
@@ -37,58 +35,39 @@
 </script>
 
 <Title text={data.collection.name} />
-<div class="flex h-full flex-col p-4">
-	<div class="flex flex-row items-center justify-between">
+<div class="flex h-full flex-col p-2 md:p-4">
+	<div class="mb-4 flex flex-row items-center justify-between">
 		<h1 class="mb-2 text-2xl font-bold">{data.collection.name}</h1>
-		<DropdownMenu.Root>
-			<DropdownMenu.Trigger class="cursor-pointer rounded p-1">
-				<EllipsisVertical />
-			</DropdownMenu.Trigger>
-
-			<DropdownMenu.Content side="left" align="start" sideOffset={8} forceMount>
-				{#snippet child({ wrapperProps, props, open })}
-					{#if open}
-						<div {...wrapperProps}>
-							<div
-								{...props}
-								class="w-48 *:not-last:mb-1"
-								transition:fly={{ duration: 160, opacity: 0, x: 20 }}
-							>
-								<DropdownMenu.Item>
-									{#snippet child()}
-										<CollectionRenameDialog collectionId={data.collection.id} />
-									{/snippet}
-								</DropdownMenu.Item>
-								<DropdownMenu.Item onSelect={handleDeleteClick}>
-									{#snippet child({ props })}
-										<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
-											<Trash size={16} />
-											{_('actions.delete')}
-										</Button>
-									{/snippet}
-								</DropdownMenu.Item>
-							</div>
-						</div>
-					{/if}
-				{/snippet}
-			</DropdownMenu.Content>
-		</DropdownMenu.Root>
+		<Dropdown
+			content={{ side: 'left', align: 'start', sideOffset: 8 }}
+			items={[
+				{ type: 'button', child: renameDropdownItem },
+				{ type: 'button', content: deleteDropdownItem, onselect: handleDeleteClick }
+			]}
+		/>
 	</div>
-	<div
-		class="grid min-h-0 flex-1 auto-rows-max grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-	>
-		{#each data.collection.books as book (book.id)}
-			<BookCard
-				{...book}
-				dropdown={[{ button: bookDropdown, onselect: () => handleBookDeleteClick(book.id) }]}
-			/>
-		{/each}
-	</div>
+	<BookGrid
+		books={data.collection.books}
+		bookDropdownItems={[
+			{
+				type: 'button',
+				content: bookDropdown,
+				onselectWithBookId: handleBookDeleteClick
+			}
+		]}
+	/>
 </div>
 
-{#snippet bookDropdown({ props }: { props: Record<string, unknown> })}
-	<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
-		<Eraser size={16} />
-		{_('actions.remove')}
-	</Button>
+{#snippet bookDropdown()}
+	<Eraser size={16} />
+	{_('actions.remove')}
+{/snippet}
+
+{#snippet renameDropdownItem()}
+	<CollectionRenameDialog collectionId={data.collection.id} />
+{/snippet}
+
+{#snippet deleteDropdownItem()}
+	<Trash size={16} />
+	{_('actions.delete')}
 {/snippet}

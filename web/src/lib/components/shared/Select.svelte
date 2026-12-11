@@ -16,7 +16,7 @@
 
 	const triggerStyles = $derived(
 		clsx(
-			'flex flex-row items-center justify-between rounded border border-border bg-secondary/60 px-2 py-1 select-none data-placeholder:text-foreground/60',
+			'flex flex-row items-center justify-between rounded border border-border bg-secondary px-2 py-1 select-none data-placeholder:text-foreground/60',
 			rest.class
 		)
 	);
@@ -35,10 +35,10 @@
 			<Select.ScrollUpButton class="flex w-full items-center justify-center">
 				<ChevronUp />
 			</Select.ScrollUpButton>
-			<Select.Viewport>
+			<Select.Viewport class="flex flex-col gap-1">
 				{#each items as { value, label, disabled } (value)}
 					<Select.Item
-						class="interactive-secondary flex w-full flex-row items-center gap-1 rounded p-1 px-2 outline-hidden select-none data-disabled:opacity-50"
+						class="interactive-secondary flex w-full flex-row items-center gap-1 rounded p-1 px-2 outline-hidden select-none data-disabled:opacity-60"
 						{value}
 						{label}
 						{disabled}

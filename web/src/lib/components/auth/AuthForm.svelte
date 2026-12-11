@@ -22,7 +22,7 @@
 	}
 </script>
 
-<h1 class="font-semibold">{_('auth.signin')}</h1>
+<h1 class="mb-1 font-semibold">{_('auth.signin')}</h1>
 <form
 	use:enhance={{
 		route: apiRoute('user.auth'),

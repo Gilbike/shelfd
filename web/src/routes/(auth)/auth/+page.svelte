@@ -31,7 +31,9 @@
 	}
 </script>
 
-<div class="panel mx-auto w-11/12 self-center sm:w-8/12 md:w-6/12 lg:w-1/4">
+<div
+	class="mx-auto w-11/12 self-center rounded border border-border bg-surface p-4 sm:w-8/12 md:w-6/12 lg:w-1/3 xl:w-1/4"
+>
 	{#if isAuthCurrent}
 		<AuthForm />
 	{:else}

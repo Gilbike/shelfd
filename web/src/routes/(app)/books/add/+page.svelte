@@ -11,11 +11,7 @@
 	let coverFile: File | undefined = $state();
 
 	async function handleAddSuccess(book: Book) {
-		if (!uploadForm) {
-			goto(resolve('/(app)/books/[bid]', { bid: book.id.toString() }));
-			return;
-		}
-		if (!coverFile) {
+		if (!uploadForm || !coverFile) {
 			goto(resolve('/(app)/books/[bid]', { bid: book.id.toString() }));
 			return;
 		}
