@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import BookCard from '$lib/components/books/BookCard.svelte';
+	import BookGrid from '$lib/components/books/BookGrid.svelte';
 	import Pagination from '$lib/components/shared/Pagination.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { _ } from '$lib/i18n/index.svelte.js';
@@ -41,13 +41,7 @@
 			{_('actions.add')}
 		</a>
 	</div>
-	<div
-		class="grid min-h-0 flex-1 auto-rows-max grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-	>
-		{#each data.books as book (book.id)}
-			<BookCard {...book} />
-		{/each}
-	</div>
+	<BookGrid books={data.books} />
 	<Pagination
 		page={data.metadata.page}
 		count={data.metadata.totalPages}

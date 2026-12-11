@@ -36,7 +36,7 @@
 
 <Dialog bind:open confirmLabel={_('actions.rename')} onconfirm={() => form?.requestSubmit()}>
 	{#snippet trigger({ props })}
-		<Button {...props} secondary class="flex flex-row items-center gap-2">
+		<Button {...props} secondary class="flex w-full flex-row items-center gap-1 px-2 py-1">
 			<Pencil size={16} />
 			{_('actions.rename')}
 		</Button>
