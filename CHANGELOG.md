@@ -16,17 +16,27 @@
     - Completed
   - Each book can only be at one shelf at a time
   - Books added by the user can be listed and filtered in a separate page
+- Collections
+  - Users can create collections to organize their books
+  - One user can have as many collections as they want
+  - One book can be only added to a collection once, but can be in multiple collections in the same time
+  - Currently collections are only visible to the creator of the collection
 - Ability to drag'n'drop files from any source, not just from local filesystem
 - Ability to update book covers
 - Titles for browser tabs
 - SHELFD_SESSION_SECURE configuration option (see fixed section)
+
+### Changed
+
+- Color palette of the website, so it aligns more with the theme of a book library
 
 ### Fixed
 
 - Authentication was only possible on encrypted connections. A new configuration option was added to disable the issuing of secure cookies (see .env.example)
 - Files that were drag'n'dropped were not uploaded
 - Book description filed not flagged as optional on the UI
-- Sidebar not responsize on mobile devices
+- Sidebar not responsive on mobile devices
+- Other responsivity issues
 - [Internal] Invalid routes after a trailing slash still registered as a valid route
 - [Internal] 404 routes rerouted the user to an empty Svelte SPA page
 
