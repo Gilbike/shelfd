@@ -26,7 +26,7 @@
 
 <Title text={_('profile.library')} />
 <div class="flex h-full flex-col p-4">
-	<div class="flex flex-row items-center justify-between">
+	<div class="flex items-center justify-between not-md:mb-2 not-md:flex-col not-md:items-start">
 		<h1 class="mb-2 text-2xl font-bold">{_('profile.library')}</h1>
 		<LibraryNewCollectionDialog />
 	</div>
