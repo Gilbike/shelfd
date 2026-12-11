@@ -1,7 +1,12 @@
-![shelfd][cover_url]
+<picture>
+
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/cover-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/cover-light.jpg">
+  <img alt="Shelfd cover" src=".github/assets/cover-light.jpg">
+</picture>
 
 <div align="center">
-<strong>100% local, lightweight personal library</strong>
+<strong>100% local, lightweight personal book library</strong>
 
 <hr/>
 
@@ -13,6 +18,13 @@
 
 > [!WARNING]
 > This is a 0.x project under heavy development. Functionality and design are subject to change.
+
+## Features
+
+- **Multi-user support** - Separate libraries and shelves for multiple accounts.
+- **Book management** - Add, edit, and organize your personal catalog.
+- **Shelves** - Track reading status (_Currently reading_, _Want to read_, _Completed_, _Backlog_).
+- **Collections** - Group books into custom lists by theme, series, or genre.
 
 ## Getting started
 
@@ -75,16 +87,16 @@ Download the latest executable for your platfrom from [Releases][releases_url] p
 
 Every configuration option and it's default value can be found in the [example env][example_env_url] file.
 
-## Roadmap
+## Planned features
 
-- ✅ CRUD Book management
-- 🏗️ Collections
-- 🏗️ Progress tracking
-- 🏗️ Customization
-- 🏗️ i18n and themes
-- 🏗️ Reviews and ratings
-- 🏗️ Per instance social feed
-- 🏗️ Mobile app
+- Progress tracking
+- Customization
+- i18n and themes
+- Reviews and ratings
+- Per instance social feed
+- Mobile app
+
+This is a non-exhaustive list and its subject to change.
 
 ## Contributing
 
