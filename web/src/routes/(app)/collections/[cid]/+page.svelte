@@ -35,7 +35,7 @@
 </script>
 
 <Title text={data.collection.name} />
-<div class="flex h-full flex-col p-4">
+<div class="flex h-full flex-col p-2 md:p-4">
 	<div class="mb-4 flex flex-row items-center justify-between">
 		<h1 class="mb-2 text-2xl font-bold">{data.collection.name}</h1>
 		<Dropdown
