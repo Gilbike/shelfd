@@ -8,6 +8,10 @@
 	type DropdownSeparatorItem = {
 		type: 'separator';
 	};
+	type DropdownContentItem = {
+		type: 'content';
+		content: Snippet;
+	};
 	type DropdownButtonItem = {
 		type: 'button';
 		content: Snippet;
@@ -18,7 +22,8 @@
 		child: SnippetWithProps;
 		onselect?: () => void;
 	};
-	export type DropdownItem = DropdownSeparatorItem | DropdownCustomButtonItem | DropdownButtonItem;
+	export type DropdownItem =
+		DropdownSeparatorItem | DropdownContentItem | DropdownCustomButtonItem | DropdownButtonItem;
 
 	interface DropdownProps {
 		triggerChild?: Component;
@@ -73,6 +78,10 @@
 							{#each items as item, index (index)}
 								{#if item.type == 'separator'}
 									<DropdownMenu.Separator class="mt-2 mb-2! h-px bg-border" />
+								{:else if item.type == 'content'}
+									<DropdownMenu.Item>
+										{@render item.content()}
+									</DropdownMenu.Item>
 								{:else if item.type == 'button'}
 									{#if 'child' in item && item.child}
 										<DropdownMenu.Item

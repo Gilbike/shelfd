@@ -7,10 +7,12 @@
 	import { isApiError } from '$lib/api/error';
 	import { _ } from '$lib/i18n/index.svelte';
 	import { BookCopy, LibraryBig, LogOut, User } from '@lucide/svelte';
-	import { DropdownMenu, Tooltip } from 'bits-ui';
+	import { Tooltip } from 'bits-ui';
 	import { type Component } from 'svelte';
 	import { fly } from 'svelte/transition';
+	import type { SnippetProps } from '../types';
 	import Button from './Button.svelte';
+	import Dropdown from './Dropdown.svelte';
 
 	const initial = $derived(
 		page.data.user.display_name
@@ -42,46 +44,40 @@
 		})}
 	</div>
 
-	<DropdownMenu.Root>
-		<DropdownMenu.Trigger class="interactive-secondary cursor-pointer rounded p-2">
-			{#snippet child({ props })}
-				<div class="flex flex-col items-center">
-					<button {...props}>
-						<User />
-					</button>
-					<p class="mt-0.5 text-xs text-foreground/60 md:hidden">{_('profile.profile')}</p>
-				</div>
-			{/snippet}
-		</DropdownMenu.Trigger>
-
-		<DropdownMenu.Content side="right" align="end" sideOffset={8} forceMount>
-			{#snippet child({ wrapperProps, props, open })}
-				{#if open}
-					<div {...wrapperProps}>
-						<div {...props} class="w-48" transition:fly={{ duration: 160, opacity: 0, x: -20 }}>
-							<DropdownMenu.Item class="mb-2 flex flex-row items-center gap-1">
-								<div
-									class="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground"
-								>
-									{initial}
-								</div>
-								<div class="font-semibold">{page.data.user.display_name}</div>
-							</DropdownMenu.Item>
-							<DropdownMenu.Item onSelect={handleLogout}>
-								{#snippet child({ props })}
-									<Button {...props} secondary class="flex w-full flex-row items-center gap-1 px-2">
-										<LogOut size={16} />
-										{_('auth.logout')}
-									</Button>
-								{/snippet}
-							</DropdownMenu.Item>
-						</div>
-					</div>
-				{/if}
-			{/snippet}
-		</DropdownMenu.Content>
-	</DropdownMenu.Root>
+	<Dropdown
+		trigger={{ child: profileTrigger }}
+		content={{ side: 'right', align: 'end', sideOffset: 8 }}
+		items={[
+			{ type: 'content', content: profileHeader },
+			{ type: 'button', content: profileLogout, onselect: handleLogout }
+		]}
+	/>
 </nav>
+
+{#snippet profileTrigger({ props }: SnippetProps)}
+	<div class="flex flex-col items-center">
+		<Button {...props} secondary class="p-2">
+			<User />
+		</Button>
+		<p class="mt-0.5 text-xs text-foreground/60 md:hidden">{_('profile.profile')}</p>
+	</div>
+{/snippet}
+
+{#snippet profileHeader()}
+	<div class="flex flex-row items-center gap-1">
+		<div
+			class="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+		>
+			{initial}
+		</div>
+		<div class="font-semibold">{page.data.user.display_name}</div>
+	</div>
+{/snippet}
+
+{#snippet profileLogout()}
+	<LogOut size={16} />
+	{_('auth.logout')}
+{/snippet}
 
 {#snippet item({
 	path,
