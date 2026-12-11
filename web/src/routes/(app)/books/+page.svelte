@@ -17,7 +17,9 @@
 		});
 	}
 
-	const firstIndex = $derived((data.metadata.page - 1) * data.metadata.perPage + 1);
+	const firstIndex = $derived(
+		data.metadata.totalBooks == 0 ? 0 : (data.metadata.page - 1) * data.metadata.perPage + 1
+	);
 	const lastIndex = $derived(data.metadata.page * data.metadata.perPage);
 </script>
 

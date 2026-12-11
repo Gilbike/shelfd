@@ -35,6 +35,7 @@
 - Authentication was only possible on encrypted connections. A new configuration option was added to disable the issuing of secure cookies (see .env.example)
 - Files that were drag'n'dropped were not uploaded
 - Book description filed not flagged as optional on the UI
+- When the instance has 0 books, the books page shows the range of 1-0
 - Sidebar not responsive on mobile devices
 - Other responsivity issues
 - [Internal] Invalid routes after a trailing slash still registered as a valid route
