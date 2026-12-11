@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 - 2026. 12. 11.
+
+### Fixed
+
+- Some platforms may be get stuck when building the Docker image from a different architecture
+- Incorrect books shown range when there are no books
+
 ## 0.2.0 - 2026. 12. 11.
 
 ### Breaking changes
