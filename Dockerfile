@@ -1,5 +1,5 @@
 # Build frontend
-FROM node:22-alpine AS frontend
+FROM --platform=$BUILDPLATFORM node:22-alpine AS frontend
 WORKDIR /app
 
 ENV PNPM_HOME="/pnpm"
@@ -15,7 +15,7 @@ COPY ./web .
 RUN pnpm build
 
 # Build backend
-FROM golang:1.27.0-alpine AS backend
+FROM --platform=$BUILDPLATFORM golang:1.27.0-alpine AS backend
 WORKDIR /build
 
 COPY go.mod go.sum ./
