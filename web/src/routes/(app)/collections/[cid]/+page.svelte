@@ -5,7 +5,6 @@
 	import { isApiError } from '$lib/api/error';
 	import BookGrid from '$lib/components/books/BookGrid.svelte';
 	import CollectionRenameDialog from '$lib/components/collections/CollectionRenameDialog.svelte';
-	import Button from '$lib/components/shared/Button.svelte';
 	import Dropdown from '$lib/components/shared/Dropdown.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import { _ } from '$lib/i18n/index.svelte';
@@ -47,14 +46,21 @@
 			]}
 		/>
 	</div>
-	<BookGrid books={data.collection.books} />
+	<BookGrid
+		books={data.collection.books}
+		bookDropdownItems={[
+			{
+				type: 'button',
+				content: bookDropdown,
+				onselectWithBookId: handleBookDeleteClick
+			}
+		]}
+	/>
 </div>
 
-{#snippet bookDropdown({ props }: { props: Record<string, unknown> })}
-	<Button {...props} secondary class="flex flex-row items-center gap-1 px-2">
-		<Eraser size={16} />
-		{_('actions.remove')}
-	</Button>
+{#snippet bookDropdown()}
+	<Eraser size={16} />
+	{_('actions.remove')}
 {/snippet}
 
 {#snippet renameDropdownItem()}

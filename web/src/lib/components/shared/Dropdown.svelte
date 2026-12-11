@@ -18,7 +18,7 @@
 		child: SnippetWithProps;
 		onselect?: () => void;
 	};
-	type DropdownItem = DropdownSeparatorItem | DropdownCustomButtonItem | DropdownButtonItem;
+	export type DropdownItem = DropdownSeparatorItem | DropdownCustomButtonItem | DropdownButtonItem;
 
 	interface DropdownProps {
 		triggerChild?: Component;
