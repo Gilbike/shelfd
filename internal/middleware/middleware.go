@@ -39,14 +39,17 @@ func (mw *Manager) Logging(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 
-		next.ServeHTTP(w, r)
+		loggingWriter := NewHttpWriter(w)
+
+		next.ServeHTTP(loggingWriter, r)
 
 		duration := time.Since(start)
 
 		userAttrs := slog.Group("user", slog.String("ip", r.RemoteAddr))
 		requestAttrs := slog.Group("request", slog.String("protocol", r.Proto), slog.String("method", r.Method), slog.String("URL", r.URL.Path))
+		responseAttrs := slog.Group("response", slog.Duration("duration", duration), slog.Int("status", loggingWriter.Status()))
 
-		slog.Info("Processed request", userAttrs, requestAttrs, slog.Duration("duration", duration))
+		slog.Info("Processed request", userAttrs, requestAttrs, responseAttrs)
 	})
 }
 
