@@ -6,7 +6,7 @@
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
 	import { _ } from '$lib/i18n/index.svelte';
-	import { BookCopy, LibraryBig, LogOut, User } from '@lucide/svelte';
+	import { BookCopy, LibraryBig, LogOut, Settings, User } from '@lucide/svelte';
 	import { Tooltip } from 'bits-ui';
 	import { type Component } from 'svelte';
 	import { fly } from 'svelte/transition';
@@ -49,6 +49,7 @@
 		content={{ side: 'right', align: 'end', sideOffset: 8 }}
 		items={[
 			{ type: 'content', content: profileHeader },
+			{ type: 'button', child: profileSettings },
 			{ type: 'button', content: profileLogout, onselect: handleLogout }
 		]}
 	/>
@@ -72,6 +73,17 @@
 		</div>
 		<div class="font-semibold">{page.data.user.display_name}</div>
 	</div>
+{/snippet}
+
+{#snippet profileSettings({ props }: SnippetProps)}
+	<a
+		{...props}
+		href={resolve('/(app)/settings')}
+		class="interactive-secondary flex w-full flex-row items-center gap-1 rounded p-1 px-2"
+	>
+		<Settings size={16} />
+		{_('settings.settings')}
+	</a>
 {/snippet}
 
 {#snippet profileLogout()}

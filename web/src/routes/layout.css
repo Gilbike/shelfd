@@ -27,7 +27,7 @@ Custom design rules/tokens:
 		--primary-foreground: hsl(40, 10%, 10%);
 	}
 
-	:root[data-theme='dark'] {
+	body[data-theme='dark'] {
 		--background: hsl(50, 5%, 7%);
 		--surface: hsl(50, 5%, 10%);
 		--secondary: hsl(50, 5%, 15%);
