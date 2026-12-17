@@ -18,6 +18,9 @@ RUN pnpm build
 FROM --platform=$BUILDPLATFORM golang:1.27.0-alpine AS backend
 WORKDIR /build
 
+ARG TARGETOS
+ARG TARGETARCH
+
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod \
     go mod download
@@ -29,7 +32,7 @@ COPY --from=frontend /app/build ./web/build
 
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    CGO_ENABLED=0 GOOS=linux go build \
+    CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build \
     -trimpath \
     -ldflags="-s -w" \
     -o /build/server \
