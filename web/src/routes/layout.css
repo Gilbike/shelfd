@@ -30,9 +30,9 @@ Custom design rules/tokens:
 	/* TODO: merge the sytem and dark themes */
 	@media (prefers-color-scheme: dark) {
 		:root[data-theme='system'] {
-			--background: hsl(50, 5%, 7%);
-			--surface: hsl(50, 5%, 10%);
-			--secondary: hsl(50, 5%, 15%);
+			--background: hsl(50, 10%, 10%);
+			--surface: hsl(50, 10%, 12%);
+			--secondary: hsl(50, 10%, 16%);
 
 			--foreground: hsl(0, 0%, 96%);
 			--border: rgba(153, 136, 102, 0.22);
@@ -40,9 +40,9 @@ Custom design rules/tokens:
 	}
 
 	:root[data-theme='dark'] {
-		--background: hsl(50, 5%, 7%);
-		--surface: hsl(50, 5%, 10%);
-		--secondary: hsl(50, 5%, 15%);
+		--background: hsl(50, 10%, 10%);
+		--surface: hsl(50, 10%, 12%);
+		--secondary: hsl(50, 10%, 16%);
 
 		--foreground: hsl(0, 0%, 96%);
 		--border: rgba(153, 136, 102, 0.22);
