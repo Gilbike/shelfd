@@ -72,6 +72,11 @@ Custom design rules/tokens:
 	}
 }
 
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--primary) transparent;
+}
+
 [data-button-root] {
 	@apply cursor-pointer;
 }
