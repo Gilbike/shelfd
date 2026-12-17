@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { _ } from '$lib/i18n/index.svelte';
+	import { _, type TranslationKey } from '$lib/i18n/index.svelte';
+	import { themes } from '$lib/themes';
 	import { Separator } from 'bits-ui';
 	import Select from '../shared/Select.svelte';
 
-	const themes = [
-		{ label: _('settings.appearance.theme-system'), value: 'system', disabled: false },
-		{ label: _('settings.appearance.theme-light'), value: 'light', disabled: false },
-		{ label: _('settings.appearance.theme-dark'), value: 'dark', disabled: false }
-	];
+	const themeItems = themes.map((theme) => ({
+		label: _(`settings.appearance.theme-${theme.translationKey}` as TranslationKey),
+		value: theme.cssName,
+		disabled: false
+	}));
 
 	const value = localStorage.getItem('theme') || 'system';
 
@@ -25,5 +26,10 @@
 />
 <div class="flex justify-between gap-1 not-sm:flex-col sm:items-center">
 	<p>{_('settings.appearance.theme')}</p>
-	<Select class="min-w-full sm:min-w-48" items={themes} {value} onValueChange={handleValueChange} />
+	<Select
+		class="min-w-full sm:min-w-48"
+		items={themeItems}
+		{value}
+		onValueChange={handleValueChange}
+	/>
 </div>
