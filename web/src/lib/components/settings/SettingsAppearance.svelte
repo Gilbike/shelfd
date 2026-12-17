@@ -13,7 +13,7 @@
 
 	function handleValueChange(value: string) {
 		localStorage.setItem('theme', value);
-		document.body.setAttribute('data-theme', value);
+		document.documentElement.setAttribute('data-theme', value);
 	}
 </script>
 
