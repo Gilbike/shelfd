@@ -14,6 +14,16 @@
 		"optional": "optional",
 		"name": "Name"
 	},
+	"settings": {
+		"settings": "Settings",
+		"appearance": {
+			"appearance": "Appearance",
+			"theme": "Theme",
+			"theme-dark": "Dark",
+			"theme-light": "Light",
+			"theme-system": "System"
+		}
+	},
 	"actions": {
 		"add": "Add",
 		"delete": "Delete",
