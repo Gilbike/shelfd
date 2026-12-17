@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 - 2026. 12. 17.
+
+### Fixed
+
+- Docker image cross-compilation does not compile to the correct platform
+
 ## 0.2.1 - 2026. 12. 11.
 
 ### Fixed
