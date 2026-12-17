@@ -7,8 +7,8 @@ Custom design rules/tokens:
 */
 
 @font-face {
-	font-family: 'Rubik';
-	src: url('/fonts/rubik.ttf');
+	font-family: 'Figtree';
+	src: url('/fonts/figtree.woff2') format('woff2');
 	font-weight: 300 900;
 	font-style: normal;
 	font-display: swap;
@@ -57,11 +57,11 @@ Custom design rules/tokens:
 		--color-primary-foreground: var(--primary-foreground);
 		--color-secondary: var(--secondary);
 
-		--font-rubik: 'Rubik';
+		--font-figtree: 'Figtree', sans-serif, system-ui;
 	}
 
 	body {
-		@apply font-rubik;
+		@apply font-figtree;
 		@apply min-h-screen;
 		@apply bg-background text-foreground;
 		@apply flex w-full flex-row;
