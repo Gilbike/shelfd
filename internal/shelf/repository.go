@@ -81,3 +81,27 @@ func (r *Repository) UpsertShelf(ctx context.Context, userId int64, bookId int64
 
 	return nil
 }
+
+func (r *Repository) RemoveFromShelf(ctx context.Context, userId int64, bookId int64) error {
+	const query = `
+		DELETE FROM user_books
+		WHERE user_id = ? AND book_id = ?;
+	`
+
+	result, err := r.db.ExecContext(ctx, query, userId, bookId)
+	if err != nil {
+		return fmt.Errorf("failed to remove book from user shelf: %w", err)
+	}
+
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return fmt.Errorf("failed to remove book from user shelf: %w", err)
+	}
+
+	if affected == 0 {
+		// maybe a better can be used
+		return errs.ErrNotFound
+	}
+
+	return nil
+}
