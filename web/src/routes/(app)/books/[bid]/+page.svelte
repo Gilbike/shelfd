@@ -1,31 +1,23 @@
 <script lang="ts">
-	import { goto, invalidate } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { api, apiRoute } from '$lib/api';
 	import { isApiError } from '$lib/api/error';
 	import BookImage from '$lib/components/books/BookImage.svelte';
+	import BookShelfSelect from '$lib/components/books/BookShelfSelect.svelte';
 	import CollectionBookAddDialog from '$lib/components/collections/CollectionBookAddDialog.svelte';
 	import Dropdown from '$lib/components/shared/Dropdown.svelte';
 	import Title from '$lib/components/shared/Title.svelte';
 	import type { SnippetProps } from '$lib/components/types';
 	import { _ } from '$lib/i18n/index.svelte';
-	import {
-		BookBookmark,
-		BookDashed,
-		BookExclamationPoint,
-		BookOpen,
-		BookOpenCheck,
-		ChevronDown,
-		Pencil,
-		Trash
-	} from '@lucide/svelte';
+	import { Pencil, Trash } from '@lucide/svelte';
 	import type { LayoutProps } from './$types';
 
 	const { data }: LayoutProps = $props();
 	const { id, title, cover_url, pages, authors, description, isbn, published_year, shelf } =
 		$derived(data.book);
 
-	let collectionName: string = $derived(shelf !== undefined ? shelf : 'not_added');
+	let shelfName: string = $derived(shelf !== undefined ? shelf : 'not_added');
 
 	async function handleDeleteClick() {
 		const result = await api(apiRoute('books.delete', { id }));
@@ -34,17 +26,6 @@
 			return;
 		}
 		goto(resolve('/(app)/books'));
-	}
-
-	async function handleShelfClick(shelf: string) {
-		const result = await api(apiRoute('books.shelf.set', { id }), {
-			body: JSON.stringify({ shelf })
-		});
-		if (isApiError(result)) {
-			// TODO: implment feedback
-			return;
-		}
-		await invalidate('data:book');
 	}
 </script>
 
@@ -71,38 +52,7 @@
 				]}
 			/>
 		</div>
-		<div class="mt-2 flex w-fit flex-row overflow-hidden rounded border border-border">
-			<p class="flex flex-row items-center gap-2 border-r border-r-border px-2 py-2">
-				{@render collectionBadge(collectionName)}
-			</p>
-			<Dropdown
-				triggerChild={ChevronDown}
-				trigger={{ class: 'interactive-secondary cursor-pointer px-2' }}
-				content={{ side: 'bottom', align: 'end', sideOffset: 8 }}
-				items={[
-					{
-						type: 'button',
-						content: bookWantToRead,
-						onselect: () => handleShelfClick('want_to_read')
-					},
-					{
-						type: 'button',
-						content: bookCurrentlyReading,
-						onselect: () => handleShelfClick('currently_reading')
-					},
-					{
-						type: 'button',
-						content: bookBacklog,
-						onselect: () => handleShelfClick('backlog')
-					},
-					{
-						type: 'button',
-						content: bookCompleted,
-						onselect: () => handleShelfClick('completed')
-					}
-				]}
-			/>
-		</div>
+		<BookShelfSelect bookId={id} currentShelf={shelfName} />
 
 		{#if description}
 			<p class="my-4 text-justify">{description}</p>
@@ -119,25 +69,6 @@
 		{/if}
 	</div>
 </div>
-
-{#snippet collectionBadge(collection: string)}
-	{#if collection == 'want_to_read'}
-		<BookBookmark size={16} />
-		{_('books.shelfs.want_to_read')}
-	{:else if collection == 'currently_reading'}
-		<BookOpen size={16} />
-		{_('books.shelfs.currently_reading')}
-	{:else if collection == 'backlog'}
-		<BookExclamationPoint size={16} />
-		{_('books.shelfs.backlog')}
-	{:else if collection == 'completed'}
-		<BookOpenCheck size={16} />
-		{_('books.shelfs.completed')}
-	{:else if collection == 'not_added'}
-		<BookDashed size={16} />
-		{_('books.shelfs.not_added')}
-	{/if}
-{/snippet}
 
 {#snippet bookAddToCollectionDropdownItem()}
 	<CollectionBookAddDialog bookId={id} />
@@ -157,20 +88,4 @@
 {#snippet bookDeleteDropdownItem()}
 	<Trash size={16} />
 	{_('actions.delete')}
-{/snippet}
-
-{#snippet bookWantToRead()}
-	{@render collectionBadge('want_to_read')}
-{/snippet}
-
-{#snippet bookCurrentlyReading()}
-	{@render collectionBadge('currently_reading')}
-{/snippet}
-
-{#snippet bookBacklog()}
-	{@render collectionBadge('backlog')}
-{/snippet}
-
-{#snippet bookCompleted()}
-	{@render collectionBadge('completed')}
 {/snippet}

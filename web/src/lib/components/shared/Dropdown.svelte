@@ -72,7 +72,7 @@
 					<div {...wrapperProps}>
 						<div
 							{...props}
-							class="w-48 rounded border border-border bg-surface p-2 shadow *:not-last:mb-1"
+							class="min-w-48 rounded border border-border bg-surface p-2 shadow *:not-last:mb-1"
 							transition:fly={{ duration: 150, opacity: 0, x: animationX, y: animationY }}
 						>
 							{#each items as item, index (index)}

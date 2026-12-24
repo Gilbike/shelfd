@@ -58,7 +58,8 @@
 			"want_to_read": "Want to read",
 			"currently_reading": "Currently reading",
 			"backlog": "Backlogged",
-			"completed": "Completed"
+			"completed": "Completed",
+			"remove": "Remove from profile"
 		}
 	},
 	"collections": {
